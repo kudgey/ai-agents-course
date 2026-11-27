@@ -1,174 +1,108 @@
 <script setup lang="ts">
 /**
- * Цикл агента з чотирма бюджетами. Крок за кроком видно, що зупиняє агента
- * саме код, а не прохання в промпті: детектор повтору спрацьовує сам.
+ * Цикл агента ФОП крок за кроком. Траєкторії записані (tools/l11_calc.py → lec11.json):
+ * кожне спостереження — справжній результат інструмента на корпусі лекцій 07–08.
+ * Запобіжники застосовує віджет — ті самі правила, що в коді циклу на сторінці.
  */
 import { ref, computed } from 'vue'
+import data from '../../data/lec11.json'
 
-type Step = { think: string; act: string; obs: string; tokens: number; ms: number; repeat?: boolean }
-
-const SCRIPT: Step[] = [
-  { think: 'Треба знайти дату перескладання', act: 'search("перескладання лютий")', obs: '3 чанки з наказу 1-476', tokens: 18, ms: 640 },
-  { think: 'Чанк неповний, уточню запит', act: 'search("наказ 1-476 строки")', obs: '2 чанки, один той самий', tokens: 24, ms: 590 },
-  { think: 'Перевірю розклад на конфлікт', act: 'schedule("КН-21", "лютий")', obs: 'збігів немає', tokens: 31, ms: 720 },
-  { think: 'Знайду форму заяви', act: 'search("заява на перескладання")', obs: 'порожній результат', tokens: 21, ms: 610 },
-  { think: 'Спробую той самий пошук інакше', act: 'search("заява перескладання")', obs: 'порожній результат', tokens: 19, ms: 600, repeat: true },
-  { think: 'Ще раз, іншими словами', act: 'search("заява на перездачу")', obs: 'порожній результат', tokens: 22, ms: 580, repeat: true },
-  { think: 'І ще раз', act: 'search("бланк заяви")', obs: 'порожній результат', tokens: 20, ms: 560, repeat: true },
-  { think: 'Спробую пошук ще раз', act: 'search("заява деканат")', obs: 'порожній результат', tokens: 23, ms: 570, repeat: true },
-]
-
-const maxCalls = ref(8)
-const maxMs = ref(3000)
+type Step = { tool?: string; args?: Record<string, unknown>; obs?: Record<string, unknown>; new?: boolean; ctx: number; final?: string }
+const KEYS = [
+  { key: 'limit', label: 'ліміт і податок' },
+  { key: 'deadline', label: 'строк декларації' },
+  { key: 'draft', label: 'чернетка декларації' },
+] as const
+const task = ref<'limit' | 'deadline' | 'draft'>('deadline')
+const maxCalls = ref(data.max_calls)
 const detector = ref(true)
+const approve = ref(false)
 
-const at = ref(0)
+const steps = computed(() => data.tasks[task.value].steps as Step[])
 
-const done = computed(() => SCRIPT.slice(0, at.value))
-const usedMs = computed(() => done.value.reduce((s, x) => s + x.ms, 0))
-const usedTokens = computed(() => done.value.reduce((s, x) => s + x.tokens, 0))
-const emptyStreak = computed(() => {
-  let n = 0
-  for (let i = done.value.length - 1; i >= 0; i--) {
-    if (done.value[i].obs === 'порожній результат') n++
-    else break
+// той самий порядок перевірок, що в run() на сторінці
+const run = computed(() => {
+  let calls = 0, stale = 0, sent = 0
+  const shown: { s: Step; i: number }[] = []
+  for (const [i, s] of steps.value.entries()) {
+    sent += s.ctx
+    if (s.final) { shown.push({ s, i }); return { shown, why: 'готова відповідь', ok: true, calls, sent } }
+    if (calls === maxCalls.value) return { shown, why: `вичерпано бюджет: ${maxCalls.value} викликів`, ok: false, calls, sent }
+    if (s.tool === 'draft_declaration' && !approve.value) return { shown, why: 'draft_declaration чекає підтвердження людини', ok: false, calls, sent }
+    calls++
+    stale = s.new ? 0 : stale + 1
+    shown.push({ s, i })
+    if (detector.value && stale === 2) return { shown, why: 'два кроки поспіль без нових даних', ok: false, calls, sent }
   }
-  return n
+  return { shown, why: 'траєкторія скінчилась', ok: false, calls, sent }
 })
 
-const stop = computed(() => {
-  if (at.value >= SCRIPT.length) return { why: 'сценарій вичерпано', c: 'warm' }
-  if (done.value.length >= maxCalls.value) return { why: `бюджет викликів: ${maxCalls.value}`, c: 'warm' }
-  if (usedMs.value >= maxMs.value) return { why: `бюджет часу: ${maxMs.value} мс`, c: 'warm' }
-  if (detector.value && emptyStreak.value >= 3)
-    return { why: 'детектор повтору: три порожні результати поспіль', c: 'green' }
-  return null
-})
-
-function step() {
-  if (stop.value || at.value >= SCRIPT.length) return
-  at.value++
+const brief = (o: Record<string, unknown> | undefined) => {
+  if (!o) return ''
+  if ('chunk_id' in o) return `${o.chunk_id}: ${((o.lines as string[]) || []).join(' · ') || '—'}`
+  if ('by_quarter' in o) return Object.entries(o.by_quarter as Record<string, number>).map(([q, v]) => `кв. ${q}: ${v.toLocaleString('uk-UA')}`).join(', ')
+  if ('value' in o) return String(o.value)
+  return JSON.stringify(o)
 }
-function runAll() {
-  while (!stop.value && at.value < SCRIPT.length) at.value++
-}
-function reset() { at.value = 0 }
+const argstr = (a: Record<string, unknown> | undefined) => (a ? Object.values(a).map((v) => (typeof v === 'string' ? `«${v}»` : v)).join(', ') : '')
+const maxCtx = computed(() => Math.max(...steps.value.map((s) => s.ctx)))
 </script>
 
 <template>
   <div class="lab">
     <div class="lab__head">
       <div>
-        <div class="lab__title">Цикл із бюджетами</div>
+        <div class="lab__title">Цикл агента ФОП із запобіжниками</div>
         <div class="lab__sub">
-          Агент шукає форму заяви, якої в корпусі немає. Дивіться, що саме його зупинить —
-          і чи зупинить узагалі, якщо зняти запобіжники.
+          Ходи моделі записані заздалегідь, а інструменти справжні: пошук по роз'ясненнях ДПС і ПКУ, книга доходів, калькулятор. Зупиняє цикл код, а не прохання в промпті.
         </div>
       </div>
-      <button class="lab__btn" @click="reset">Спочатку</button>
     </div>
 
-    <div class="lab__controls">
-      <label class="lab__ctl">
-        <span>Ліміт викликів <b>{{ maxCalls }}</b></span>
-        <input v-model.number="maxCalls" type="range" min="2" max="12" step="1" />
-      </label>
-      <label class="lab__ctl">
-        <span>Бюджет часу <b>{{ (maxMs / 1000).toFixed(1) }} с</b></span>
-        <input v-model.number="maxMs" type="range" min="1000" max="6000" step="250" />
-      </label>
-      <label class="lab__ctl al__check">
-        <input type="checkbox" v-model="detector" />
-        <span>Детектор повтору</span>
-      </label>
+    <div class="lab__pills">
+      <button v-for="t in KEYS" :key="t.key" class="lab__pill" :class="{ 'is-on': task === t.key }" @click="task = t.key">{{ t.label }}</button>
+    </div>
+    <p class="al__q">«{{ data.tasks[task].question }}»</p>
+
+    <label class="lab__ctl">
+      <span>Бюджет викликів інструментів <b>{{ maxCalls }}</b></span>
+      <input v-model.number="maxCalls" type="range" min="1" max="8" step="1" />
+    </label>
+    <div class="lab__pills">
+      <button class="lab__pill" :class="{ 'is-on': detector }" @click="detector = !detector">детектор повтору {{ detector ? 'увімкнено' : 'вимкнено' }}</button>
+      <button class="lab__pill" :class="{ 'is-on': approve }" @click="approve = !approve">людина {{ approve ? 'підтверджує' : 'не підтверджує' }} чернетку</button>
     </div>
 
-    <div class="al__actions">
-      <button class="lab__btn" :disabled="!!stop" @click="step">Один крок →</button>
-      <button class="lab__btn" :disabled="!!stop" @click="runAll">Прогнати до зупинки</button>
-    </div>
+    <ol class="al__list">
+      <li v-for="{ s, i } in run.shown" :key="i" :class="{ 'is-final': s.final, 'is-old': s.new === false }">
+        <div class="al__row">
+          <span class="al__tool">{{ s.final ? 'відповідь' : s.tool }}<span class="al__args" v-if="!s.final">({{ argstr(s.args) }})</span></span>
+          <span class="al__ctx"><i :style="{ width: (3.2 * s.ctx) / maxCtx + 'rem' }"></i>{{ s.ctx }} ток.</span>
+        </div>
+        <div class="al__obs">{{ s.final ? s.final : brief(s.obs) }}<em v-if="s.new === false"> — вже бачене</em></div>
+      </li>
+    </ol>
 
     <div class="lab__stats">
-      <div class="lab__stat" :class="{ 'is-warm': done.length >= maxCalls }">
-        <b>{{ done.length }}/{{ maxCalls }}</b><span>викликів</span>
-      </div>
-      <div class="lab__stat" :class="{ 'is-warm': usedMs >= maxMs }">
-        <b>{{ (usedMs / 1000).toFixed(1) }} с</b><span>з {{ (maxMs / 1000).toFixed(1) }} с</span>
-      </div>
-      <div class="lab__stat"><b>{{ usedTokens }}</b><span>токенів службового обміну</span></div>
-      <div class="lab__stat" :class="{ 'is-warm': emptyStreak >= 2 }">
-        <b>{{ emptyStreak }}</b><span>порожніх поспіль</span>
-      </div>
+      <div class="lab__stat" :class="run.ok ? 'is-green' : 'is-warm'"><b>{{ run.ok ? 'відповідь' : 'зупинка' }}</b><span>{{ run.why }}</span></div>
+      <div class="lab__stat"><b>{{ run.calls }}</b><span>викликів інструментів</span></div>
+      <div class="lab__stat"><b>{{ run.sent.toLocaleString('uk-UA') }}</b><span>токенів надіслано моделі разом</span></div>
     </div>
-
-    <div class="al__trace">
-      <div v-for="(s, i) in done" :key="i" class="al__step" :class="{ 'is-repeat': s.repeat }">
-        <span class="al__n">{{ i + 1 }}</span>
-        <div>
-          <div class="al__think">думка: {{ s.think }}</div>
-          <code class="al__act">{{ s.act }}</code>
-          <div class="al__obs" :class="{ 'is-empty': s.obs === 'порожній результат' }">
-            спостереження: {{ s.obs }}
-          </div>
-        </div>
-      </div>
-      <div v-if="!done.length" class="al__idle">Натисніть «Один крок», щоб почати цикл.</div>
-    </div>
-
-    <div v-if="stop" class="al__stop" :class="'is-' + stop.c">
-      <b>Цикл зупинено</b> — {{ stop.why }}.
-      <template v-if="stop.c === 'green'">
-        Агент віддає зібране, позначає задачу незавершеною і передає людині.
-      </template>
-      <template v-else>
-        Зупинку дав жорсткий ліміт, а не розуміння ситуації: агент так і не зрозумів,
-        що документа не існує.
-      </template>
-    </div>
-
-    <p class="lab__note">
-      Зніміть детектор повтору й прогоніть ще раз: агент чотири рази поспіль шукає те саме
-      різними словами, поки не впреться в ліміт. Прохання «не зациклюйся» в промпті
-      обмеженням не є — обмеження живе в коді циклу.
-    </p>
+    <p class="lab__note">Смужка праворуч — скільки токенів модель отримує на цьому кроці: уся історія щоразу йде заново, тож кожен наступний крок дорожчий за попередній.</p>
   </div>
 </template>
 
 <style scoped>
-.al__check { display: flex; align-items: center; gap: 0.45rem; align-self: end; padding-bottom: 0.3rem; }
-.al__check input { accent-color: var(--uk-accent); }
-.al__check span { font-size: 0.82rem; color: var(--vp-c-text-2); margin: 0 !important; }
-.al__actions { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-.al__trace { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 1rem; }
-.al__step {
-  display: flex;
-  gap: 0.6rem;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid var(--uk-line);
-  border-radius: 8px;
-}
-.al__step.is-repeat { border-color: var(--uk-warm); background: var(--uk-warm-soft); }
-.al__n {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.72rem;
-  color: var(--vp-c-text-3);
-  flex: none;
-  padding-top: 0.15rem;
-}
-.al__think { font-size: 0.78rem; color: var(--vp-c-text-3); }
-.al__act {
-  display: inline-block;
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.78rem;
-  color: var(--uk-accent);
-  margin: 0.15rem 0;
-}
-.al__obs { font-size: 0.78rem; color: var(--vp-c-text-2); }
-.al__obs.is-empty { color: var(--uk-warm); }
-.al__idle { font-size: 0.83rem; color: var(--vp-c-text-3); padding: 0.6rem 0; }
-.al__stop { margin-top: 0.8rem; padding: 0.7rem 0.85rem; border-radius: 8px; font-size: 0.85rem; line-height: 1.55; }
-.al__stop.is-green { background: var(--uk-green-soft); color: var(--vp-c-text-2); }
-.al__stop.is-green b { color: var(--uk-green); }
-.al__stop.is-warm { background: var(--uk-warm-soft); color: var(--vp-c-text-2); }
-.al__stop.is-warm b { color: var(--uk-warm); }
+.al__q { font-size: 0.86rem; color: var(--vp-c-text-2); margin: 0.2rem 0 0.6rem; font-style: italic; }
+.al__list { list-style: decimal; padding-left: 1.4rem; margin: 0.6rem 0; font-size: 0.8rem; }
+.al__list li { margin: 0.35rem 0; padding: 0.35rem 0.5rem; border-radius: 6px; background: var(--uk-fill); }
+.al__list li.is-old { background: var(--uk-warm-soft); }
+.al__list li.is-final { background: var(--uk-green-soft); }
+.al__row { display: flex; justify-content: space-between; gap: 0.6rem; align-items: center; }
+.al__tool { font-family: var(--vp-font-family-mono); font-weight: 600; overflow-wrap: anywhere; }
+.al__args { font-weight: 400; color: var(--vp-c-text-2); }
+.al__ctx { position: relative; flex: none; width: 6.5rem; font-size: 0.72rem; text-align: right; color: var(--vp-c-text-2); }
+.al__ctx i { position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--uk-accent); border-radius: 2px; }
+.al__obs { color: var(--vp-c-text-2); margin-top: 0.15rem; overflow-wrap: anywhere; }
+.al__obs em { color: var(--uk-warm); font-style: normal; }
 </style>

@@ -14,6 +14,7 @@ import ContextCostLab from './components/ContextCostLab.vue'
 import ScalingLab from './components/ScalingLab.vue'
 import SystemMap from './components/SystemMap.vue'
 import LatencyLab from './components/LatencyLab.vue'
+import LoadLab from './components/LoadLab.vue'
 import CILab from './components/CILab.vue'
 import PassKLab from './components/PassKLab.vue'
 import PromptAnatomy from './components/PromptAnatomy.vue'
@@ -69,6 +70,7 @@ export default {
     app.component('ScalingLab', ScalingLab)
     app.component('SystemMap', SystemMap)
     app.component('LatencyLab', LatencyLab)
+    app.component('LoadLab', LoadLab)
     app.component('CILab', CILab)
     app.component('PassKLab', PassKLab)
     app.component('PromptAnatomy', PromptAnatomy)

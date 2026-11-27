@@ -75,5 +75,16 @@
   "https://substack-post-media.s3.amazonaws.com/public/images/98047d62-3925-4a29-a23b-c5bfa517f073_894x480.png": "/figs/ext/grootendorst-cfab07-98047d62-3925-4a29-a23b-c5bfa517f073_894x480.png",
   "https://vllm.ai/blog-assets/figures/annimation1.gif": "/figs/ext/vllm-0d2811-annimation1.gif",
   "https://images.ctfassets.net/xjan103pcp94/1LJioEsEdQQpDCxYNWirU6/82b9fbfc5b78b10c1d4508b60e72fdcf/cb_02_diagram-static-batching.png": "/figs/ext/anyscale-1d1ec8-cb_02_diagram-static-batching.png",
-  "https://images.ctfassets.net/xjan103pcp94/744TAv4dJIQqeHcEaz5lko/b823cc2d92bbb0d82eb252901e1dce6d/cb_03_diagram-continuous-batching.png": "/figs/ext/anyscale-62b1dd-cb_03_diagram-continuous-batching.png"
+  "https://images.ctfassets.net/xjan103pcp94/744TAv4dJIQqeHcEaz5lko/b823cc2d92bbb0d82eb252901e1dce6d/cb_03_diagram-continuous-batching.png": "/figs/ext/anyscale-62b1dd-cb_03_diagram-continuous-batching.png",
+  "https://arxiv.org/html/2401.09670v3/teaser.svg": "/figs/ext/arxiv-0f4065-distserve-teaser.png",
+  "https://docs.nvidia.com/nim/benchmarking/_fern-files/_img/425b35170b096a8f1bcd17530dc7aab5ce58f08ca45a5de330077c2112d700df.webp": "/figs/ext/nvidia-cbfda2-nim-ttft-itl.png",
+  "https://haoailab.com/blogs/distserve/img/nxUG7_NlXaez-liC4_mNmOIIu_UTS_nApBPFU4eqQgaOiRKItHCJGKDHJDAuf-fxqDV_O0NSbKcv5ccl4SZDUenms-mQJ_3JrOg0OZt7HUVnOZaITWZiN_pPIqeVtaekXDB9jeWC4rK8lixF5TkKxc4.png": "/figs/ext/haoailab-428c96-distserve-goodput.png",
+  "https://vllm.ai/blog-assets/figures/v1/v1_prefix_caching.png": "/figs/ext/vllm-d4142d-v1_prefix_caching.png",
+  "https://raw.githubusercontent.com/zilliztech/GPTCache/main/docs/GPTCacheStructure.png": "/figs/ext/github-393b9e-GPTCacheStructure.png",
+  "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2017/10/03/exponential-backoff-and-jitter-blog-figure-12.png": "/figs/ext/aws-04cbde-backoff-jitter-work.png",
+  "https://github.com/user-attachments/assets/8f05e7b9-0513-40a9-9ba9-2d3acca77c0c": "/figs/ext/github-3c8a7e-production-stack-arch.png",
+  "https://github.com/user-attachments/assets/05766673-c449-4094-bdc8-dea6ac28cb79": "/figs/ext/github-e57ef4-production-stack-grafana.png",
+  "https://arxiv.org/html/2503.13657v2/taxonomy_20250422.svg": "/figs/ext/arxiv-3fc577-mast-taxonomy-v2.png",
+  "https://arxiv.org/html/2406.12045v1/passatk.svg": "/figs/ext/arxiv-480be9-tau-bench-passk.png",
+  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agentic-loop.svg": "/figs/ext/claude-ce9e64-claude-code-agentic-loop.png"
 }
