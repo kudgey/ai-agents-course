@@ -1,9 +1,9 @@
 {
- "34a440ad2e90": {
-  "out": "get_schedule(course, kind)\n   Повертає розклад за назвою курсу.\nвиклик: вівторок, 10:25, ауд. 405-18\nвідмова: Error executing tool get_schedule: За курсом «Криптографія» (lab) записів немає.\n",
+ "28b34d8fe8d4": {
+  "out": "ревізія протоколу: 2026-07-28\n  get_income(year) — Доходи користувача-ФОП за рік із книги обліку, по кварталах.\n  search_docs(query, year) — Шукає в роз'ясненнях ДПС і ПКУ: документ і рядки з числами.\nget_income(2026): isError=False · доходи [2140000, 2610000, 2950000]\nget_income(2024): isError=True · У книзі немає записів за 2024 рік. Є: 2026.\nget_income('двадцять шостий'): isError=True · 1 validation error for get_incomeArguments\n",
   "python": "3.14.0",
-  "ran": "2026-09-25",
-  "sec": 3.1,
+  "ran": "2026-12-04",
+  "sec": 0.6,
   "status": "ok"
  }
 }

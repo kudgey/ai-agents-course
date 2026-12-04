@@ -86,5 +86,11 @@
   "https://github.com/user-attachments/assets/05766673-c449-4094-bdc8-dea6ac28cb79": "/figs/ext/github-e57ef4-production-stack-grafana.png",
   "https://arxiv.org/html/2503.13657v2/taxonomy_20250422.svg": "/figs/ext/arxiv-3fc577-mast-taxonomy-v2.png",
   "https://arxiv.org/html/2406.12045v1/passatk.svg": "/figs/ext/arxiv-480be9-tau-bench-passk.png",
-  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agentic-loop.svg": "/figs/ext/claude-ce9e64-claude-code-agentic-loop.png"
+  "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agentic-loop.svg": "/figs/ext/claude-ce9e64-claude-code-agentic-loop.png",
+  "https://arxiv.org/pdf/2210.03629v3#figure-1": "/figs/ext/arxiv-287704-react-figure1.png",
+  "https://cdn.openai.com/API/docs/images/function-calling-diagram-steps.png": "/figs/ext/openai-552f72-function-calling-diagram-steps.png",
+  "https://platform.claude.com/docs/images/tool_choice.svg": "/figs/ext/anthropic-efcc69-tool_choice.png",
+  "https://modelcontextprotocol.io/images/mcp-simple-diagram.png": "/figs/ext/mcp-3d76a1-mcp-simple-diagram.png",
+  "https://blog.modelcontextprotocol.io/posts/images/mcp-turns-two/mcp-timeline.png": "/figs/ext/mcp-70457e-mcp-timeline.png",
+  "https://a2a-protocol.org/latest/assets/a2a-mcp-readme.png": "/figs/ext/a2a-4041b8-a2a-mcp-readme.png"
 }

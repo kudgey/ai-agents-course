@@ -1,9 +1,16 @@
 {
- "496d20d80f3a": {
-  "out": "True · вівторок\nFalse · empty: За курсом «Криптографія» (lab) записів немає. Доступні види: lecture, lab, consult.\nFalse · service: Тимчасовий збій сервісу. Спробуй ще раз пізніше.\n",
+ "2d9241c03782": {
+  "out": "get_income: ok — [2140000, 2610000, 2950000]\nget_income: not_found — За цей рік записів немає. Є: 2026.\ncalc: invalid_argument — expression: лише числа і + − × ÷\nsearch_docs: unavailable — Пошук тимчасово недоступний, повторіть через 30 с.\nsubmit_declaration: unknown_tool — Інструмента submit_declaration немає.\n",
   "python": "3.14.0",
-  "ran": "2026-09-25",
-  "sec": 0.3,
+  "ran": "2026-12-04",
+  "sec": 0.2,
+  "status": "ok"
+ },
+ "ca7329c428cf": {
+  "out": "модель читає: 112 токенів\nget_income(year=2026) → схема пропускає, доходи по кварталах: [2140000, 2610000, 2950000]\nget_income() → схема відхиляє: required\nget_income(year='2026') → схема відхиляє: type\nget_income(year=2026, group=3) → схема відхиляє: additionalProperties\nget_income(year=2062) → схема пропускає, інструмент: за цей рік записів немає\n",
+  "python": "3.14.0",
+  "ran": "2026-12-04",
+  "sec": 0.2,
   "status": "ok"
  }
 }

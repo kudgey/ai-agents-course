@@ -1,0 +1,256 @@
+{
+"decl": [
+{
+"name": "get_income",
+"description": "Доходи користувача-ФОП за рік із книги обліку, по кварталах. Використовуй, коли питання про суму його доходу. НЕ використовуй для лімітів і ставок — для них є search_docs.",
+"input_schema": {
+"type": "object",
+"properties": {
+"year": {
+"type": "integer",
+"description": "рік, напр. 2026"
+}
+},
+"required": [
+"year"
+],
+"additionalProperties": false
+}
+},
+{
+"name": "search_docs",
+"description": "Шукає в роз'ясненнях ДПС і Податковому кодексі; повертає документ і рядки з числами. Використовуй для лімітів, ставок і строків. НЕ використовуй для доходів користувача.",
+"input_schema": {
+"type": "object",
+"properties": {
+"query": {
+"type": "string",
+"description": "що шукати, напр. «ліміт доходу 3 група»"
+},
+"year": {
+"type": "integer",
+"description": "рік, до якого належить правило"
+}
+},
+"required": [
+"query",
+"year"
+],
+"additionalProperties": false
+}
+},
+{
+"name": "calc",
+"description": "Рахує арифметичний вираз із чисел і + − × ÷. Використовуй для будь-якої суми чи відсотка.",
+"input_schema": {
+"type": "object",
+"properties": {
+"expression": {
+"type": "string",
+"description": "напр. «2950000 * 0.05»"
+}
+},
+"required": [
+"expression"
+],
+"additionalProperties": false
+}
+},
+{
+"name": "draft_declaration",
+"description": "Створює чернетку декларації платника єдиного податку в електронному кабінеті.",
+"input_schema": {
+"type": "object",
+"properties": {
+"quarter": {
+"type": "integer"
+},
+"tax": {
+"type": "number"
+}
+},
+"required": [
+"quarter",
+"tax"
+],
+"additionalProperties": false
+}
+}
+],
+"decl_tok": {
+"get_income": 112,
+"search_docs": 152,
+"calc": 99,
+"draft_declaration": 83
+},
+"registry": {
+"get_income": {
+"effect": "читає",
+"rights": "лише книга цього користувача",
+"reversible": true,
+"human": false
+},
+"search_docs": {
+"effect": "читає",
+"rights": "публічний індекс",
+"reversible": true,
+"human": false
+},
+"calc": {
+"effect": "нічого не змінює",
+"rights": "—",
+"reversible": true,
+"human": false
+},
+"draft_declaration": {
+"effect": "пише в е-кабінет",
+"rights": "від імені користувача",
+"reversible": false,
+"human": true
+}
+},
+"system_tok": 124,
+"act": [
+{
+"ctx": 178,
+"tool": "get_income",
+"args": {
+"year": 2026
+},
+"obs": {
+"year": 2026,
+"by_quarter": {
+"1": 2140000,
+"2": 2610000,
+"3": 2950000
+}
+},
+"action_tok": 17,
+"obs_tok": 46
+},
+{
+"ctx": 241,
+"tool": "search_docs",
+"args": {
+"query": "ліміт доходу 3 група",
+"year": 2026
+},
+"obs": {
+"chunk_id": "dps-rv-2026#1",
+"lines": [
+"ФОП 3 група:",
+"ліміт річного доходу — 10 091 049 грн;",
+"єдиний податок: 5% (без ПДВ) або 3% (з ПДВ);"
+]
+},
+"action_tok": 31,
+"obs_tok": 83
+},
+{
+"ctx": 355,
+"tool": "calc",
+"args": {
+"expression": "10091049 - (2140000 + 2610000 + 2950000)"
+},
+"obs": {
+"value": 2391049
+},
+"action_tok": 33,
+"obs_tok": 17
+},
+{
+"ctx": 405,
+"tool": "calc",
+"args": {
+"expression": "2950000 * 0.05"
+},
+"obs": {
+"value": 147500
+},
+"action_tok": 22,
+"obs_tok": 16
+},
+{
+"ctx": 443,
+"final": "До ліміту 3 групи 10 091 049 грн на 2026 рік лишається 2 391 049 грн. Єдиний податок за 3 квартал за ставкою 5 % — 147 500 грн. Джерела: dps-rv-2026#1, книга доходів, калькулятор."
+}
+],
+"react": [
+{
+"ctx": 178,
+"thought": "Потрібні доходи користувача за 2026 рік — візьму з книги обліку.",
+"thought_tok": 37,
+"tool": "get_income",
+"args": {
+"year": 2026
+},
+"obs": {
+"year": 2026,
+"by_quarter": {
+"1": 2140000,
+"2": 2610000,
+"3": 2950000
+}
+},
+"action_tok": 17,
+"obs_tok": 46
+},
+{
+"ctx": 278,
+"thought": "Доходи є. Ліміт 3 групи і ставку треба знайти в роз'ясненнях ДПС.",
+"thought_tok": 39,
+"tool": "search_docs",
+"args": {
+"query": "ліміт доходу 3 група",
+"year": 2026
+},
+"obs": {
+"chunk_id": "dps-rv-2026#1",
+"lines": [
+"ФОП 3 група:",
+"ліміт річного доходу — 10 091 049 грн;",
+"єдиний податок: 5% (без ПДВ) або 3% (з ПДВ);"
+]
+},
+"action_tok": 31,
+"obs_tok": 83
+},
+{
+"ctx": 431,
+"thought": "Ліміт 10 091 049 грн, ставка 5 %. Порахую залишок до ліміту.",
+"thought_tok": 36,
+"tool": "calc",
+"args": {
+"expression": "10091049 - (2140000 + 2610000 + 2950000)"
+},
+"obs": {
+"value": 2391049
+},
+"action_tok": 33,
+"obs_tok": 17
+},
+{
+"ctx": 517,
+"thought": "Залишок відомий. Податок за 3 квартал — 5 % від доходу кварталу.",
+"thought_tok": 37,
+"tool": "calc",
+"args": {
+"expression": "2950000 * 0.05"
+},
+"obs": {
+"value": 147500
+},
+"action_tok": 22,
+"obs_tok": 16
+},
+{
+"ctx": 592,
+"thought": "Усі числа є в результатах інструментів, можна відповідати з джерелами.",
+"thought_tok": 32,
+"final": "До ліміту 3 групи 10 091 049 грн на 2026 рік лишається 2 391 049 грн. Єдиний податок за 3 квартал за ставкою 5 % — 147 500 грн. Джерела: dps-rv-2026#1, книга доходів, калькулятор."
+}
+],
+"thought_tok": 181,
+"sent_act": 1622,
+"sent_react": 1996
+}

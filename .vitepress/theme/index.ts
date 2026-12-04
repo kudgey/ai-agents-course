@@ -33,6 +33,7 @@ import FopFaithLab from './components/FopFaithLab.vue'
 import AgentLoopLab from './components/AgentLoopLab.vue'
 import ToolSpecLab from './components/ToolSpecLab.vue'
 import MxNLab from './components/MxNLab.vue'
+import ReActLab from './components/ReActLab.vue'
 import MemoryLab from './components/MemoryLab.vue'
 import GraphLab from './components/GraphLab.vue'
 import MultiAgentLab from './components/MultiAgentLab.vue'
@@ -89,6 +90,7 @@ export default {
     app.component('AgentLoopLab', AgentLoopLab)
     app.component('ToolSpecLab', ToolSpecLab)
     app.component('MxNLab', MxNLab)
+    app.component('ReActLab', ReActLab)
     app.component('MemoryLab', MemoryLab)
     app.component('GraphLab', GraphLab)
     app.component('MultiAgentLab', MultiAgentLab)

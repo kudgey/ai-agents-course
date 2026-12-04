@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * M×N проти M+N. Числа картки: 4 і 7 дають 28 проти 11, 10 і 20 — 200 проти 30.
+ * M×N проти M+N на прикладі сервісу обліку для ФОП: 4 застосунки і 7 систем дають 28 проти 11,
+ * бухгалтерська фірма з 10 і 20 — 200 проти 30.
  * Видно і те, чого не видно з формули: на малих числах виграшу немає.
  */
 import { ref, computed } from 'vue'
@@ -22,16 +23,20 @@ const verdict = computed(() => {
 })
 
 /** Лінії «кожен до кожного» — саме те, що протокол прибирає. */
-const W = 420, H = 150
+const W = 460, H = 150
+const AX = 86, SX = W - 112  // місце під підписи ліворуч і праворуч
+const APP_NAMES = ['веб-кабінет', 'мобільний застосунок', 'Telegram-бот', 'асистент бухгалтера']
+const SYS_NAMES = ['книга доходів', "роз'яснення ДПС", 'банківські виписки', 'е-кабінет ДПС', 'ПРРО', 'реєстр контрагентів', 'календар звітності']
+const named = computed(() => M.value === 4 && N.value === 7)
 const apps = computed(() =>
   Array.from({ length: M.value }, (_, i) => ({
-    x: 60,
+    x: AX,
     y: 22 + (i * (H - 44)) / Math.max(1, M.value - 1 || 1),
   }))
 )
 const systems = computed(() =>
   Array.from({ length: N.value }, (_, i) => ({
-    x: W - 60,
+    x: SX,
     y: 22 + (i * (H - 44)) / Math.max(1, N.value - 1 || 1),
   }))
 )
@@ -43,8 +48,8 @@ const links = computed(() => {
     for (const a of apps.value) for (const s of systems.value)
       out.push({ x1: a.x, y1: a.y, x2: s.x, y2: s.y })
   } else {
-    for (const a of apps.value) out.push({ x1: a.x, y1: a.y, x2: W / 2, y2: H / 2 })
-    for (const s of systems.value) out.push({ x1: W / 2, y1: H / 2, x2: s.x, y2: s.y })
+    for (const a of apps.value) out.push({ x1: a.x, y1: a.y, x2: (AX + SX) / 2, y2: H / 2 })
+    for (const s of systems.value) out.push({ x1: (AX + SX) / 2, y1: H / 2, x2: s.x, y2: s.y })
   }
   return out
 })
@@ -80,8 +85,8 @@ const links = computed(() => {
       <button class="lab__pill" :class="{ 'is-on': mode === 'proto' }" @click="mode = 'proto'">
         Спільний протокол
       </button>
-      <button class="lab__pill" @click="M = 4; N = 7">Факультет: 4 і 7</button>
-      <button class="lab__pill" @click="M = 10; N = 20">Велика установа: 10 і 20</button>
+      <button class="lab__pill" @click="M = 4; N = 7">Сервіс обліку ФОП: 4 і 7</button>
+      <button class="lab__pill" @click="M = 10; N = 20">Бухгалтерська фірма: 10 і 20</button>
     </div>
 
     <svg :viewBox="`0 0 ${W} ${H}`" class="mn__plot" role="img" aria-label="Схема інтеграцій">
@@ -92,17 +97,26 @@ const links = computed(() => {
         stroke-width="0.8" :opacity="mode === 'direct' ? 0.42 : 0.6"
       />
       <g v-if="mode === 'proto'">
-        <rect :x="W / 2 - 26" :y="H / 2 - 11" width="52" height="22" rx="6"
+        <rect :x="(AX + SX) / 2 - 26" :y="H / 2 - 11" width="52" height="22" rx="6"
               fill="var(--uk-accent)" />
-        <text :x="W / 2" :y="H / 2 + 4" font-size="9" text-anchor="middle" fill="#fff">протокол</text>
+        <text :x="(AX + SX) / 2" :y="H / 2 + 4" font-size="9" text-anchor="middle" fill="#fff">протокол</text>
       </g>
       <circle v-for="(a, i) in apps" :key="'a' + i" :cx="a.x" :cy="a.y" r="5"
               fill="var(--uk-green)" />
       <circle v-for="(s, i) in systems" :key="'s' + i" :cx="s.x" :cy="s.y" r="5"
               fill="var(--vp-c-text-2)" />
-      <text x="60" y="12" font-size="9" text-anchor="middle" fill="var(--uk-green)">застосунки</text>
-      <text :x="W - 60" y="12" font-size="9" text-anchor="middle" fill="var(--vp-c-text-3)">системи</text>
+      <template v-if="named">
+        <text v-for="(a, i) in apps" :key="'an' + i" :x="a.x - 8" :y="a.y + 2.5" font-size="7"
+              text-anchor="end" fill="var(--vp-c-text-2)">{{ APP_NAMES[i] }}</text>
+        <text v-for="(s, i) in systems" :key="'sn' + i" :x="s.x + 8" :y="s.y + 2.5" font-size="7"
+              fill="var(--vp-c-text-2)">{{ SYS_NAMES[i] }}</text>
+      </template>
+      <text :x="AX" y="10" font-size="9" text-anchor="middle" fill="var(--uk-green)">застосунки</text>
+      <text :x="SX" y="10" font-size="9" text-anchor="middle" fill="var(--vp-c-text-3)">системи</text>
     </svg>
+    <p v-if="named" class="mn__names">
+      <b>Застосунки:</b> {{ APP_NAMES.join(', ') }}. <b>Системи:</b> {{ SYS_NAMES.join(', ') }}.
+    </p>
 
     <div class="lab__stats">
       <div class="lab__stat is-warm"><b>{{ direct }}</b><span>конекторів без протоколу</span></div>
@@ -123,6 +137,8 @@ const links = computed(() => {
 
 <style scoped>
 .mn__plot { width: 100%; height: auto; background: var(--uk-fill); border-radius: 8px; padding: 0.3rem; }
+.mn__names { display: none; margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--vp-c-text-2); }
+@media (max-width: 640px) { .mn__names { display: block; } }
 .mn__verdict {
   margin-top: 0.7rem;
   font-size: 0.83rem;
