@@ -1,0 +1,455 @@
+{
+ "mcp": {
+  "lanes": [
+   {
+    "name": "Бухгалтер",
+    "sub": "користувач"
+   },
+   {
+    "name": "Хост",
+    "sub": "асистент · клієнт MCP"
+   },
+   {
+    "name": "Модель",
+    "sub": "API провайдера"
+   },
+   {
+    "name": "Сервер MCP",
+    "sub": "fop-books"
+   },
+   {
+    "name": "Книга доходів",
+    "sub": "дані сервісу"
+   }
+  ],
+  "steps": [
+   {
+    "text": "Бухгалтер ставить питання асистентові. Ні модель, ні сервер ще нічого не знають: усе починається в хості.",
+    "arrows": [
+     {
+      "from": 0,
+      "to": 1,
+      "label": "питання",
+      "kind": "local",
+      "back": false
+     }
+    ],
+    "payload": [
+     {
+      "label": "текст користувача",
+      "src": "",
+      "json": "Скільки я заробив у 2026 році?"
+     }
+    ]
+   },
+   {
+    "text": "Хост запускає сервер з .mcp.json дочірнім процесом і першим запитом server/discover дізнається, які ревізії й можливості той підтримує.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 3,
+      "label": "server/discover",
+      "kind": "proto",
+      "back": false
+     },
+     {
+      "from": 3,
+      "to": 1,
+      "label": "ревізії, можливості",
+      "kind": "proto",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "запит · хост → сервер",
+      "src": "записано з сервера лекції",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"server/discover\",\n  \"params\": {\n    \"_meta\": {\n      \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n      \"io.modelcontextprotocol/clientInfo\": {\"name\": \"mcp\", \"version\": \"0.1.0\"},\n      \"io.modelcontextprotocol/clientCapabilities\": {}\n    }\n  }\n}"
+     },
+     {
+      "label": "відповідь · сервер → хост",
+      "src": "записано з сервера лекції",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"result\": {\n    \"cacheScope\": \"private\",\n    \"capabilities\": {\n      \"prompts\": {\"listChanged\": true},\n      \"resources\": {\"listChanged\": true, \"subscribe\": true},\n      \"tools\": {\"listChanged\": true}\n    },\n    \"resultType\": \"complete\",\n    \"supportedVersions\": [\"2026-07-28\"],\n    \"ttlMs\": 0,\n    \"_meta\": {\n      \"io.modelcontextprotocol/serverInfo\": {\"name\": \"fop-books\", \"version\": \"\"}\n    }\n  }\n}"
+     }
+    ]
+   },
+   {
+    "text": "Запит tools/list: сервер повертає оголошення обох інструментів — ім'я, опис і схему аргументів. Жодного рядка коду під цей сервер у хості немає.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 3,
+      "label": "tools/list",
+      "kind": "proto",
+      "back": false
+     },
+     {
+      "from": 3,
+      "to": 1,
+      "label": "оголошення інструментів",
+      "kind": "proto",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "запит · хост → сервер",
+      "src": "записано з сервера лекції",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/list\",\n  \"params\": {\n    \"_meta\": {\n      \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n      \"io.modelcontextprotocol/clientInfo\": {\"name\": \"mcp\", \"version\": \"0.1.0\"},\n      \"io.modelcontextprotocol/clientCapabilities\": {}\n    }\n  }\n}"
+     },
+     {
+      "label": "відповідь · сервер → хост",
+      "src": "записано з сервера лекції",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"result\": {\n    \"cacheScope\": \"private\",\n    \"resultType\": \"complete\",\n    \"tools\": [\n      {\n        \"description\": \"Доходи користувача-ФОП за рік із книги обліку, по кварталах.\\n\\nНЕ використовуй для лімітів і ставок — для них є search_docs.\\n\",\n        \"inputSchema\": {\n          \"type\": \"object\",\n          \"properties\": {\"year\": {\"title\": \"Year\", \"type\": \"integer\"}},\n          \"required\": [\"year\"],\n          \"title\": \"get_incomeArguments\"\n        },\n        \"name\": \"get_income\"\n      },\n      {\n        \"description\": \"Шукає в роз'ясненнях ДПС і ПКУ: документ і рядки з числами.\",\n        \"inputSchema\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"query\": {\"title\": \"Query\", \"type\": \"string\"},\n            \"year\": {\"title\": \"Year\", \"type\": \"integer\"}\n          },\n          \"required\": [\"query\", \"year\"],\n          \"title\": \"search_docsArguments\"\n        },\n        \"name\": \"search_docs\"\n      }\n    ],\n    \"ttlMs\": 0,\n    \"_meta\": {\n      \"io.modelcontextprotocol/serverInfo\": {\"name\": \"fop-books\", \"version\": \"\"}\n    }\n  }\n}"
+     }
+    ]
+   },
+   {
+    "text": "Хост надсилає моделі питання разом з оголошеннями. Поле inputSchema з MCP він переписує у формат провайдера — для Anthropic це input_schema. Це вже не MCP, а API моделі.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 2,
+      "label": "питання + оголошення",
+      "kind": "api",
+      "back": false
+     }
+    ],
+    "payload": [
+     {
+      "label": "запит до API моделі",
+      "src": "формат API Anthropic, скорочено; ідентифікатор умовний",
+      "json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_income\",\n      \"description\": \"Доходи користувача-ФОП за рік із книги обліку, по кварталах.\\n\\nНЕ використовуй для лімітів і ставок — для них є search_docs.\\n\",\n      \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\"year\": {\"title\": \"Year\", \"type\": \"integer\"}},\n        \"required\": [\"year\"],\n        \"title\": \"get_incomeArguments\"\n      }\n    },\n    {\n      \"name\": \"search_docs\",\n      \"description\": \"Шукає в роз'ясненнях ДПС і ПКУ: документ і рядки з числами.\",\n      \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"query\": {\"title\": \"Query\", \"type\": \"string\"},\n          \"year\": {\"title\": \"Year\", \"type\": \"integer\"}\n        },\n        \"required\": [\"query\", \"year\"],\n        \"title\": \"search_docsArguments\"\n      }\n    }\n  ],\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Скільки я заробив у 2026 році?\"\n    }\n  ]\n}"
+     }
+    ]
+   },
+   {
+    "text": "Модель нічого не виконує: вона лише відповідає блоком tool_use — просить викликати get_income з роком 2026.",
+    "arrows": [
+     {
+      "from": 2,
+      "to": 1,
+      "label": "tool_use: get_income",
+      "kind": "api",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "відповідь моделі",
+      "src": "формат API Anthropic, скорочено; ідентифікатор умовний",
+      "json": "{\n  \"stop_reason\": \"tool_use\",\n  \"content\": [\n    {\n      \"type\": \"tool_use\",\n      \"id\": \"toolu_01\",\n      \"name\": \"get_income\",\n      \"input\": {\"year\": 2026}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   {
+    "text": "Хост вирішує, чи можна виконати виклик. get_income лише читає книгу цього користувача, тож підтвердження людини не потрібне (лекція 12).",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 1,
+      "label": "перевірка прав",
+      "kind": "local",
+      "back": false
+     }
+    ],
+    "payload": [
+     {
+      "label": "рішення хоста",
+      "src": "",
+      "json": "get_income: читає · зворотна дія — так · підтвердження — ні → виконати"
+     }
+    ]
+   },
+   {
+    "text": "Хост надсилає tools/call. Сервер викликає звичайну функцію над книгою доходів (це вже не протокол) і повертає результат з isError: false.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 3,
+      "label": "tools/call",
+      "kind": "proto",
+      "back": false
+     },
+     {
+      "from": 3,
+      "to": 4,
+      "label": "get_income(2026)",
+      "kind": "local",
+      "back": false
+     },
+     {
+      "from": 4,
+      "to": 3,
+      "label": "доходи по кварталах",
+      "kind": "local",
+      "back": true
+     },
+     {
+      "from": 3,
+      "to": 1,
+      "label": "content, isError: false",
+      "kind": "proto",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "запит · хост → сервер",
+      "src": "записано з сервера лекції",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_income\",\n    \"arguments\": {\"year\": 2026},\n    \"_meta\": {\n      \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n      \"io.modelcontextprotocol/clientInfo\": {\"name\": \"mcp\", \"version\": \"0.1.0\"},\n      \"io.modelcontextprotocol/clientCapabilities\": {}\n    }\n  }\n}"
+     },
+     {
+      "label": "відповідь · сервер → хост",
+      "src": "записано з сервера лекції",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"result\": {\n    \"content\": [\n      {\n        \"text\": \"{\\n  \\\"year\\\": 2026,\\n  \\\"by_quarter\\\": {\\n    \\\"1\\\": 2140000,\\n    \\\"2\\\": 2610000,\\n    \\\"3\\\": 2950000\\n  }\\n}\",\n        \"type\": \"text\"\n      }\n    ],\n    \"isError\": false,\n    \"resultType\": \"complete\",\n    \"_meta\": {\n      \"io.modelcontextprotocol/serverInfo\": {\"name\": \"fop-books\", \"version\": \"\"}\n    }\n  }\n}"
+     }
+    ]
+   },
+   {
+    "text": "Хост повертає моделі результат блоком tool_result з тим самим ідентифікатором. Провайдер моделі бачить ці числа — тому інструмент віддає лише потрібні поля.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 2,
+      "label": "tool_result",
+      "kind": "api",
+      "back": false
+     }
+    ],
+    "payload": [
+     {
+      "label": "продовження діалогу з моделлю",
+      "src": "формат API Anthropic, скорочено; ідентифікатор умовний",
+      "json": "{\n  \"role\": \"user\",\n  \"content\": [\n    {\n      \"type\": \"tool_result\",\n      \"tool_use_id\": \"toolu_01\",\n      \"content\": \"{\\n  \\\"year\\\": 2026,\\n  \\\"by_quarter\\\": {\\n    \\\"1\\\": 2140000,\\n    \\\"2\\\": 2610000,\\n    \\\"3\\\": 2950000\\n  }\\n}\"\n    }\n  ]\n}"
+     }
+    ]
+   },
+   {
+    "text": "Модель пише відповідь з отриманих чисел, хост показує її бухгалтерові. Протокол MCP знадобився лише між хостом і сервером.",
+    "arrows": [
+     {
+      "from": 2,
+      "to": 1,
+      "label": "текст відповіді",
+      "kind": "api",
+      "back": true
+     },
+     {
+      "from": 1,
+      "to": 0,
+      "label": "відповідь",
+      "kind": "local",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "відповідь моделі",
+      "src": "текст умовний; суму пораховано з результату інструмента",
+      "json": "{\n  \"stop_reason\": \"end_turn\",\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"У 2026 році за три квартали ви отримали 7 700 000 грн: 2 140 000, 2 610 000, 2 950 000.\"\n    }\n  ]\n}"
+     }
+    ]
+   }
+  ]
+ },
+ "a2a": {
+  "lanes": [
+   {
+    "name": "Бухгалтер",
+    "sub": "користувач"
+   },
+   {
+    "name": "Асистент фірми",
+    "sub": "клієнт A2A"
+   },
+   {
+    "name": "Агент банку",
+    "sub": "сервер A2A"
+   },
+   {
+    "name": "Усередині агента",
+    "sub": "модель, інструменти",
+    "opaque": true
+   }
+  ],
+  "steps": [
+   {
+    "text": "Бухгалтер просить асистента фірми звірити надходження з книгою доходів. Виписок у фірми немає — вони в банку.",
+    "arrows": [
+     {
+      "from": 0,
+      "to": 1,
+      "label": "прохання",
+      "kind": "local",
+      "back": false
+     }
+    ],
+    "payload": [
+     {
+      "label": "текст користувача",
+      "src": "",
+      "json": "Звір надходження за III квартал 2026 з книгою доходів."
+     }
+    ]
+   },
+   {
+    "text": "Асистент знаходить агента банку за карткою: звичайний HTTP GET на відому адресу. Картка каже, що агент уміє і де його слухати.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 2,
+      "label": "GET agent-card.json",
+      "kind": "proto",
+      "back": false
+     },
+     {
+      "from": 2,
+      "to": 1,
+      "label": "картка агента",
+      "kind": "proto",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "запит · асистент → агент банку",
+      "src": "складено за специфікацією A2A 1.0",
+      "json": "GET https://agents.bank.example/.well-known/agent-card.json"
+     },
+     {
+      "label": "відповідь · картка агента",
+      "src": "складено за специфікацією A2A 1.0",
+      "json": "{\n  \"name\": \"Звірка виписок ФОП\",\n  \"description\": \"Звіряє надходження на рахунок ФОП із книгою доходів і повертає розбіжності.\",\n  \"version\": \"1.0.0\",\n  \"supportedInterfaces\": [\n    {\n      \"url\": \"https://agents.bank.example/a2a\",\n      \"protocolBinding\": \"JSONRPC\",\n      \"protocolVersion\": \"1.0\"\n    }\n  ],\n  \"provider\": {\n    \"organization\": \"Банк (умовний)\",\n    \"url\": \"https://bank.example\"\n  },\n  \"capabilities\": {\"streaming\": true, \"pushNotifications\": false},\n  \"defaultInputModes\": [\"text/plain\", \"application/json\"],\n  \"defaultOutputModes\": [\"application/json\"],\n  \"skills\": [\n    {\n      \"id\": \"reconcile-income\",\n      \"name\": \"Звірка надходжень з книгою доходів\",\n      \"description\": \"Порівнює надходження на рахунок за квартал із сумою в книзі доходів.\",\n      \"tags\": [\"фоп\", \"виписки\", \"звірка\"],\n      \"examples\": [\"Звір надходження за III квартал 2026\"]\n    }\n  ]\n}"
+     }
+    ]
+   },
+   {
+    "text": "Асистент обирає вміння і адресу з supportedInterfaces. Суму з книги доходів він бере через свій MCP-сервер — як у схемі MCP вище.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 1,
+      "label": "вибір уміння",
+      "kind": "local",
+      "back": false
+     }
+    ],
+    "payload": [
+     {
+      "label": "рішення асистента",
+      "src": "",
+      "json": "вміння: reconcile-income · прив'язка: JSONRPC · адреса: https://agents.bank.example/a2a"
+     }
+    ]
+   },
+   {
+    "text": "SendMessage: повідомлення з двох частин — текст і структуровані дані. Агент банку не чекає завершення і одразу повертає задачу в роботі.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 2,
+      "label": "SendMessage",
+      "kind": "proto",
+      "back": false
+     },
+     {
+      "from": 2,
+      "to": 1,
+      "label": "задача: WORKING",
+      "kind": "proto",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "запит · заголовок A2A-Version: 1.0",
+      "src": "складено за специфікацією A2A 1.0",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"req-1\",\n  \"method\": \"SendMessage\",\n  \"params\": {\n    \"message\": {\n      \"role\": \"ROLE_USER\",\n      \"messageId\": \"msg-1\",\n      \"parts\": [\n        {\n          \"text\": \"Звір надходження за III квартал 2026 з книгою доходів.\"\n        },\n        {\n          \"data\": {\"year\": 2026, \"quarter\": 3, \"book_total\": 2950000},\n          \"mediaType\": \"application/json\"\n        }\n      ]\n    },\n    \"configuration\": {\"returnImmediately\": true}\n  }\n}"
+     },
+     {
+      "label": "відповідь · задача",
+      "src": "складено за специфікацією A2A 1.0",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"req-1\",\n  \"result\": {\n    \"task\": {\n      \"id\": \"task-3f9c\",\n      \"contextId\": \"ctx-81b2\",\n      \"status\": {\n        \"state\": \"TASK_STATE_WORKING\",\n        \"timestamp\": \"2026-10-05T09:15:02.000Z\"\n      }\n    }\n  }\n}"
+     }
+    ]
+   },
+   {
+    "text": "Агент банку працює: своя модель, свої інструменти, доступ до виписок. Асистент цього не бачить — протокол цього не передає.",
+    "arrows": [
+     {
+      "from": 2,
+      "to": 3,
+      "label": "робота агента",
+      "kind": "opaque",
+      "back": false
+     },
+     {
+      "from": 3,
+      "to": 2,
+      "label": "",
+      "kind": "opaque",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "що бачить асистент",
+      "src": "",
+      "json": "нічого, крім ідентифікатора задачі task-3f9c"
+     }
+    ]
+   },
+   {
+    "text": "Асистент питає стан методом GetTask. Задача завершена: стан COMPLETED термінальний, результат — артефакт з даними.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 2,
+      "label": "GetTask",
+      "kind": "proto",
+      "back": false
+     },
+     {
+      "from": 2,
+      "to": 1,
+      "label": "COMPLETED + артефакт",
+      "kind": "proto",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "запит · асистент → агент банку",
+      "src": "складено за специфікацією A2A 1.0",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"req-2\",\n  \"method\": \"GetTask\",\n  \"params\": {\"id\": \"task-3f9c\"}\n}"
+     },
+     {
+      "label": "відповідь · задача",
+      "src": "складено за специфікацією A2A 1.0",
+      "json": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"req-2\",\n  \"result\": {\n    \"id\": \"task-3f9c\",\n    \"contextId\": \"ctx-81b2\",\n    \"status\": {\n      \"state\": \"TASK_STATE_COMPLETED\",\n      \"timestamp\": \"2026-10-05T09:15:40.000Z\"\n    },\n    \"artifacts\": [\n      {\n        \"artifactId\": \"art-1\",\n        \"name\": \"Звірка за III квартал 2026\",\n        \"parts\": [\n          {\n            \"data\": {\"year\": 2026, \"quarter\": 3, \"mismatches\": []}\n          }\n        ]\n      }\n    ]\n  }\n}"
+     }
+    ]
+   },
+   {
+    "text": "Асистент перекладає артефакт у відповідь бухгалтерові. Нове прохання буде новою задачею в тому самому contextId.",
+    "arrows": [
+     {
+      "from": 1,
+      "to": 0,
+      "label": "відповідь",
+      "kind": "local",
+      "back": true
+     }
+    ],
+    "payload": [
+     {
+      "label": "відповідь асистента",
+      "src": "текст умовний",
+      "json": "Надходження за III квартал 2026 збігаються з книгою доходів: розбіжностей немає."
+     }
+    ]
+   }
+  ]
+ }
+}
