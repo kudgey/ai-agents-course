@@ -1,0 +1,1468 @@
+{
+"passk": {
+"N": 8,
+"p429": 0.24,
+"policies": [
+{
+"retries": 0,
+"tasks": [
+{
+"name": "ліміт",
+"model_calls": 5,
+"right": true,
+"trials": [
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 3,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 1,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 5,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 3,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 4,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 5,
+"n429": 1,
+"logic": false
+}
+],
+"c": 2,
+"hat": [
+0.25,
+0.0357,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.25,
+0.4643,
+0.6429,
+0.7857,
+0.8929,
+0.9643,
+1.0,
+1.0
+]
+},
+{
+"name": "чернетка",
+"model_calls": 4,
+"right": true,
+"trials": [
+{
+"ok": false,
+"failed_call": 4,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 4,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 2,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 3,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 3,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 4,
+"n429": 1,
+"logic": false
+}
+],
+"c": 2,
+"hat": [
+0.25,
+0.0357,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.25,
+0.4643,
+0.6429,
+0.7857,
+0.8929,
+0.9643,
+1.0,
+1.0
+]
+},
+{
+"name": "строк, лише бюджет",
+"model_calls": 9,
+"right": false,
+"trials": [
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+}
+],
+"c": 0,
+"hat": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"name": "строк, детектор",
+"model_calls": 4,
+"right": true,
+"trials": [
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 4,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 4,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 3,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 4,
+"n429": 1,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 2,
+"n429": 1,
+"logic": false
+}
+],
+"c": 3,
+"hat": [
+0.375,
+0.1071,
+0.0179,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.375,
+0.6429,
+0.8214,
+0.9286,
+0.9821,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "строк, з пам'яті",
+"model_calls": 5,
+"right": false,
+"trials": [
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+}
+],
+"c": 0,
+"hat": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"hat": [
+0.175,
+0.0357,
+0.0036,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.175,
+0.3143,
+0.4214,
+0.5,
+0.5536,
+0.5857,
+0.6,
+0.6
+]
+},
+{
+"retries": 1,
+"tasks": [
+{
+"name": "ліміт",
+"model_calls": 5,
+"right": true,
+"trials": [
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 3,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+}
+],
+"c": 7,
+"hat": [
+0.875,
+0.75,
+0.625,
+0.5,
+0.375,
+0.25,
+0.125,
+0.0
+],
+"at": [
+0.875,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "чернетка",
+"model_calls": 4,
+"right": true,
+"trials": [
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+}
+],
+"c": 8,
+"hat": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"at": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "строк, лише бюджет",
+"model_calls": 9,
+"right": false,
+"trials": [
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+}
+],
+"c": 0,
+"hat": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"name": "строк, детектор",
+"model_calls": 4,
+"right": true,
+"trials": [
+{
+"ok": false,
+"failed_call": 3,
+"n429": 3,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 3,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+}
+],
+"c": 6,
+"hat": [
+0.75,
+0.5357,
+0.3571,
+0.2143,
+0.1071,
+0.0357,
+0.0,
+0.0
+],
+"at": [
+0.75,
+0.9643,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "строк, з пам'яті",
+"model_calls": 5,
+"right": false,
+"trials": [
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+}
+],
+"c": 0,
+"hat": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"hat": [
+0.525,
+0.4571,
+0.3964,
+0.3429,
+0.2964,
+0.2571,
+0.225,
+0.2
+],
+"at": [
+0.525,
+0.5929,
+0.6,
+0.6,
+0.6,
+0.6,
+0.6,
+0.6
+]
+},
+{
+"retries": 2,
+"tasks": [
+{
+"name": "ліміт",
+"model_calls": 5,
+"right": true,
+"trials": [
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+}
+],
+"c": 8,
+"hat": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"at": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "чернетка",
+"model_calls": 4,
+"right": true,
+"trials": [
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": false,
+"failed_call": 4,
+"n429": 4,
+"logic": false
+}
+],
+"c": 7,
+"hat": [
+0.875,
+0.75,
+0.625,
+0.5,
+0.375,
+0.25,
+0.125,
+0.0
+],
+"at": [
+0.875,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "строк, лише бюджет",
+"model_calls": 9,
+"right": false,
+"trials": [
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+}
+],
+"c": 0,
+"hat": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"name": "строк, детектор",
+"model_calls": 4,
+"right": true,
+"trials": [
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 2,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 1,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 3,
+"logic": false
+},
+{
+"ok": true,
+"failed_call": null,
+"n429": 0,
+"logic": false
+}
+],
+"c": 8,
+"hat": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"at": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"name": "строк, з пам'яті",
+"model_calls": 5,
+"right": false,
+"trials": [
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+},
+{
+"ok": false,
+"failed_call": null,
+"n429": 0,
+"logic": true
+}
+],
+"c": 0,
+"hat": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"at": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+]
+}
+],
+"hat": [
+0.575,
+0.55,
+0.525,
+0.5,
+0.475,
+0.45,
+0.425,
+0.4
+],
+"at": [
+0.575,
+0.6,
+0.6,
+0.6,
+0.6,
+0.6,
+0.6,
+0.6
+]
+}
+]
+},
+"trace": {
+"task": "Я ФОП 3 групи без ПДВ. Чи не перевищу я ліміт доходу цього року і скільки єдиного податку за 3 квартал?",
+"rows": [
+{
+"name": "invoke_agent fop-assistant",
+"child": false,
+"op": "invoke_agent",
+"attrs": [
+[
+"gen_ai.operation.name",
+"invoke_agent"
+],
+[
+"gen_ai.agent.name",
+"fop-assistant"
+],
+[
+"gen_ai.conversation.id",
+"user-17-2026-q3"
+]
+],
+"caption": "Корінь траси — один запуск агента. Тут ім'я агента й ідентифікатор розмови: за ним у платформі знаходять усі траси одного підприємця."
+},
+{
+"name": "chat recorded",
+"child": true,
+"op": "chat",
+"attrs": [
+[
+"gen_ai.operation.name",
+"chat"
+],
+[
+"gen_ai.provider.name",
+"recorded"
+],
+[
+"gen_ai.request.model",
+"recorded"
+],
+[
+"gen_ai.prompt.version",
+"31db8e22"
+],
+[
+"gen_ai.usage.input_tokens",
+"178"
+]
+],
+"caption": "Виклик моделі. Обов'язкові operation.name і provider.name; версія промпта і токени на вході дозволяють порівняти траси до і після зміни."
+},
+{
+"name": "execute_tool get_income",
+"child": true,
+"op": "execute_tool",
+"attrs": [
+[
+"gen_ai.operation.name",
+"execute_tool"
+],
+[
+"gen_ai.tool.name",
+"get_income"
+],
+[
+"gen_ai.tool.call.id",
+"call_1"
+]
+],
+"caption": "Виклик інструмента. Ім'я інструмента і call.id пов'язують його з рішенням моделі в попередньому спані chat."
+},
+{
+"name": "chat recorded",
+"child": true,
+"op": "chat",
+"attrs": [
+[
+"gen_ai.operation.name",
+"chat"
+],
+[
+"gen_ai.provider.name",
+"recorded"
+],
+[
+"gen_ai.request.model",
+"recorded"
+],
+[
+"gen_ai.prompt.version",
+"31db8e22"
+],
+[
+"gen_ai.usage.input_tokens",
+"241"
+]
+],
+"caption": "Виклик моделі № 2: на вході вже 241 токенів, бо історія накопичується (лекція 11). Обов'язкові operation.name і provider.name; версія промпта і токени на вході дозволяють порівняти траси до і після зміни."
+},
+{
+"name": "execute_tool search_docs",
+"child": true,
+"op": "execute_tool",
+"attrs": [
+[
+"gen_ai.operation.name",
+"execute_tool"
+],
+[
+"gen_ai.tool.name",
+"search_docs"
+],
+[
+"gen_ai.tool.call.id",
+"call_2"
+]
+],
+"caption": "Виклик інструмента. Ім'я інструмента і call.id пов'язують його з рішенням моделі в попередньому спані chat."
+},
+{
+"name": "chat recorded",
+"child": true,
+"op": "chat",
+"attrs": [
+[
+"gen_ai.operation.name",
+"chat"
+],
+[
+"gen_ai.provider.name",
+"recorded"
+],
+[
+"gen_ai.request.model",
+"recorded"
+],
+[
+"gen_ai.prompt.version",
+"31db8e22"
+],
+[
+"gen_ai.usage.input_tokens",
+"355"
+]
+],
+"caption": "Виклик моделі № 3: на вході вже 355 токенів, бо історія накопичується (лекція 11). Обов'язкові operation.name і provider.name; версія промпта і токени на вході дозволяють порівняти траси до і після зміни."
+},
+{
+"name": "execute_tool calc",
+"child": true,
+"op": "execute_tool",
+"attrs": [
+[
+"gen_ai.operation.name",
+"execute_tool"
+],
+[
+"gen_ai.tool.name",
+"calc"
+],
+[
+"gen_ai.tool.call.id",
+"call_3"
+]
+],
+"caption": "Виклик інструмента. Ім'я інструмента і call.id пов'язують його з рішенням моделі в попередньому спані chat."
+},
+{
+"name": "chat recorded",
+"child": true,
+"op": "chat",
+"attrs": [
+[
+"gen_ai.operation.name",
+"chat"
+],
+[
+"gen_ai.provider.name",
+"recorded"
+],
+[
+"gen_ai.request.model",
+"recorded"
+],
+[
+"gen_ai.prompt.version",
+"31db8e22"
+],
+[
+"gen_ai.usage.input_tokens",
+"405"
+]
+],
+"caption": "Виклик моделі № 4: на вході вже 405 токенів, бо історія накопичується (лекція 11). Обов'язкові operation.name і provider.name; версія промпта і токени на вході дозволяють порівняти траси до і після зміни."
+},
+{
+"name": "execute_tool calc",
+"child": true,
+"op": "execute_tool",
+"attrs": [
+[
+"gen_ai.operation.name",
+"execute_tool"
+],
+[
+"gen_ai.tool.name",
+"calc"
+],
+[
+"gen_ai.tool.call.id",
+"call_4"
+]
+],
+"caption": "Виклик інструмента. Ім'я інструмента і call.id пов'язують його з рішенням моделі в попередньому спані chat."
+},
+{
+"name": "chat recorded",
+"child": true,
+"op": "chat",
+"attrs": [
+[
+"gen_ai.operation.name",
+"chat"
+],
+[
+"gen_ai.provider.name",
+"recorded"
+],
+[
+"gen_ai.request.model",
+"recorded"
+],
+[
+"gen_ai.prompt.version",
+"31db8e22"
+],
+[
+"gen_ai.usage.input_tokens",
+"443"
+]
+],
+"caption": "Останній виклик моделі: 443 токенів на вході і фінальна відповідь. Спанів execute_tool після нього немає."
+}
+]
+}
+}

@@ -1,0 +1,463 @@
+{
+"thread": {
+"thread": "decl-2026-q3",
+"task": "Підготуй декларацію за 3 квартал.",
+"snaps": [
+{
+"step": -1,
+"ran": null,
+"next": [
+"__start__"
+],
+"steps": 0,
+"log": [],
+"waiting": false,
+"caption": "Вхід до графа: задача «draft» ще не потрапила в стан. Це службовий знімок, з якого видно, з чим граф запускали."
+},
+{
+"step": 0,
+"ran": "__start__",
+"next": [
+"model"
+],
+"steps": 0,
+"log": [],
+"waiting": false,
+"caption": "Стан прийняв вхід: журнал порожній, лічильник кроків моделі 0. Далі — вузол model."
+},
+{
+"step": 1,
+"ran": "model",
+"next": [
+"tools"
+],
+"steps": 1,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+}
+],
+"waiting": false,
+"caption": "Модель (крок 1) просить get_income(year=2026). Умовне ребро route веде у вузол tools."
+},
+{
+"step": 2,
+"ran": "tools",
+"next": [
+"model"
+],
+"steps": 1,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+},
+{
+"kind": "obs",
+"text": "кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000"
+}
+],
+"waiting": false,
+"caption": "Вузол tools виконав інструмент і дописав результат кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000. Ребро tools → model повертає хід моделі."
+},
+{
+"step": 3,
+"ran": "model",
+"next": [
+"tools"
+],
+"steps": 2,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+},
+{
+"kind": "obs",
+"text": "кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000"
+},
+{
+"kind": "call",
+"text": "calc(expression=2950000 * 0.05)"
+}
+],
+"waiting": false,
+"caption": "Модель (крок 2) просить calc(expression=2950000 * 0.05). Умовне ребро route веде у вузол tools."
+},
+{
+"step": 4,
+"ran": "tools",
+"next": [
+"model"
+],
+"steps": 2,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+},
+{
+"kind": "obs",
+"text": "кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000"
+},
+{
+"kind": "call",
+"text": "calc(expression=2950000 * 0.05)"
+},
+{
+"kind": "obs",
+"text": "= 147 500"
+}
+],
+"waiting": false,
+"caption": "Вузол tools виконав інструмент і дописав результат = 147 500. Ребро tools → model повертає хід моделі."
+},
+{
+"step": 5,
+"ran": "model",
+"next": [
+"approve"
+],
+"steps": 3,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+},
+{
+"kind": "obs",
+"text": "кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000"
+},
+{
+"kind": "call",
+"text": "calc(expression=2950000 * 0.05)"
+},
+{
+"kind": "obs",
+"text": "= 147 500"
+},
+{
+"kind": "call",
+"text": "draft_declaration(quarter=3, tax=147500)"
+}
+],
+"waiting": true,
+"caption": "Модель просить чернетку декларації з податком 147 500 грн. Умовне ребро route бачить draft_declaration і веде не в tools, а у вузол approve. Тут interrupt() зупинив граф: знімок записано, запуск завершився, людина бачить питання."
+},
+{
+"step": 6,
+"ran": "approve",
+"next": [
+"tools"
+],
+"steps": 3,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+},
+{
+"kind": "obs",
+"text": "кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000"
+},
+{
+"kind": "call",
+"text": "calc(expression=2950000 * 0.05)"
+},
+{
+"kind": "obs",
+"text": "= 147 500"
+},
+{
+"kind": "call",
+"text": "draft_declaration(quarter=3, tax=147500)"
+}
+],
+"waiting": false,
+"caption": "Новий запуск з Command(resume=\"так\"): вузол approve виконався з початку, interrupt() одразу повернув «так», і Command(goto=\"tools\") веде до виконання чернетки. Журнал не змінився: approve нічого не дописує."
+},
+{
+"step": 7,
+"ran": "tools",
+"next": [
+"model"
+],
+"steps": 3,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+},
+{
+"kind": "obs",
+"text": "кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000"
+},
+{
+"kind": "call",
+"text": "calc(expression=2950000 * 0.05)"
+},
+{
+"kind": "obs",
+"text": "= 147 500"
+},
+{
+"kind": "call",
+"text": "draft_declaration(quarter=3, tax=147500)"
+},
+{
+"kind": "obs",
+"text": "чернетку створено: кв. 3, 147 500 грн"
+}
+],
+"waiting": false,
+"caption": "Вузол tools виконав інструмент і дописав результат чернетку створено: кв. 3, 147 500 грн. Ребро tools → model повертає хід моделі."
+},
+{
+"step": 8,
+"ran": "model",
+"next": [],
+"steps": 4,
+"log": [
+{
+"kind": "call",
+"text": "get_income(year=2026)"
+},
+{
+"kind": "obs",
+"text": "кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000"
+},
+{
+"kind": "call",
+"text": "calc(expression=2950000 * 0.05)"
+},
+{
+"kind": "obs",
+"text": "= 147 500"
+},
+{
+"kind": "call",
+"text": "draft_declaration(quarter=3, tax=147500)"
+},
+{
+"kind": "obs",
+"text": "чернетку створено: кв. 3, 147 500 грн"
+},
+{
+"kind": "final",
+"text": "Чернетку декларації за 3 квартал створено: єдиний податок 147 500 грн."
+}
+],
+"waiting": false,
+"caption": "Модель дає відповідь, route веде в кінець. У потоці 10 знімків; чернетку створено один раз — у вузлі tools після погодження."
+}
+]
+},
+"hitl": {
+"title": "Декларація за 3 квартал: зупинка на interrupt() і продовження з бази",
+"sub": "Кожна стрілка — один обмін. Натискайте «Далі»: під схемою — що саме передається.",
+"legend": [
+[
+"proto",
+"виклик графа"
+],
+[
+"local",
+"запис і читання знімків"
+],
+[
+"api",
+"людина"
+]
+],
+"lanes": [
+{
+"name": "Підприємець",
+"sub": "інтерфейс сервісу"
+},
+{
+"name": "Процес 1",
+"sub": "invoke, понеділок"
+},
+{
+"name": "Checkpointer",
+"sub": "SQLite, fop.db"
+},
+{
+"name": "Процес 2",
+"sub": "invoke, середа"
+}
+],
+"steps": [
+{
+"text": "Підприємець просить декларацію. Сервер запускає граф з новим thread_id — одна задача, один потік.",
+"arrows": [
+{
+"from": 0,
+"to": 1,
+"label": "Підготуй декларацію за 3 квартал",
+"kind": "api",
+"back": false
+},
+{
+"from": 1,
+"to": 2,
+"label": "знімки −1 і 0",
+"kind": "local",
+"back": false
+}
+],
+"payload": [
+{
+"label": "Виклик",
+"src": "",
+"json": "{\n \"input\": {\n  \"task\": \"draft\",\n  \"log\": [],\n  \"steps\": 0\n },\n \"config\": {\n  \"thread_id\": \"decl-2026-q3\"\n }\n}"
+}
+]
+},
+{
+"text": "Граф іде як у кроці 1: model → tools → model → tools → model. Після кожного вузла checkpointer пише знімок.",
+"arrows": [
+{
+"from": 1,
+"to": 1,
+"label": "model, tools, model, tools, model",
+"kind": "proto",
+"back": false
+},
+{
+"from": 1,
+"to": 2,
+"label": "знімки 1–5",
+"kind": "local",
+"back": false
+}
+],
+"payload": [
+{
+"label": "Журнал стану перед зупинкою",
+"src": "",
+"json": "[\n \"get_income(year=2026)\",\n \"кв. 1: 2 140 000, 2: 2 610 000, 3: 2 950 000\",\n \"calc(expression=2950000 * 0.05)\",\n \"= 147 500\",\n \"draft_declaration(quarter=3, tax=147500)\"\n]"
+}
+]
+},
+{
+"text": "Модель просить чернетку. Вузол approve викликає interrupt(): знімок із питанням записано, invoke повертає питання і завершується. Процес 1 більше не потрібен.",
+"arrows": [
+{
+"from": 1,
+"to": 2,
+"label": "знімок: next = approve",
+"kind": "local",
+"back": false
+},
+{
+"from": 1,
+"to": 0,
+"label": "Створити чернетку з податком 147 500 грн?",
+"kind": "api",
+"back": false
+}
+],
+"payload": [
+{
+"label": "Що повернув invoke",
+"src": "",
+"json": "{\n \"__interrupt__\": [\n  {\n   \"value\": {\n    \"дія\": \"draft_declaration\",\n    \"quarter\": 3,\n    \"tax\": 147500.0\n   }\n  }\n ]\n}"
+}
+]
+},
+{
+"text": "Два дні нічого не виконується: ні потоку, ні процесу в пам'яті. Задача існує лише як рядки в базі. Перезапуск сервера тут нічого не губить.",
+"arrows": [
+{
+"from": 2,
+"to": 2,
+"label": "чекає: next = approve",
+"kind": "local",
+"back": false
+}
+],
+"payload": [
+{
+"label": "get_state(cfg).next",
+"src": "",
+"json": "[\n \"approve\"\n]"
+}
+]
+},
+{
+"text": "У середу підприємець натискає «так». Обробник запиту — вже інший процес — компілює граф із тим самим checkpointer і викликає invoke з Command(resume).",
+"arrows": [
+{
+"from": 0,
+"to": 3,
+"label": "так",
+"kind": "api",
+"back": false
+},
+{
+"from": 2,
+"to": 3,
+"label": "останній знімок потоку",
+"kind": "local",
+"back": true
+}
+],
+"payload": [
+{
+"label": "Виклик",
+"src": "",
+"json": "{\n \"input\": \"Command(resume=\\\"так\\\")\",\n \"config\": {\n  \"thread_id\": \"decl-2026-q3\"\n }\n}"
+}
+]
+},
+{
+"text": "Вузол approve виконується з початку; interrupt() тепер повертає «так», і граф іде в tools, де створюється чернетка. Дії перед interrupt() у вузлі немає — повторювати нічого.",
+"arrows": [
+{
+"from": 3,
+"to": 3,
+"label": "approve → tools: draft_declaration",
+"kind": "proto",
+"back": false
+},
+{
+"from": 3,
+"to": 2,
+"label": "знімки після approve і tools",
+"kind": "local",
+"back": false
+}
+],
+"payload": [
+{
+"label": "Результат інструмента",
+"src": "",
+"json": "\"чернетку створено: кв. 3, 147 500 грн\""
+}
+]
+},
+{
+"text": "Модель дає відповідь, граф завершується. У потоці 10 знімків — від входу до відповіді, разом із двома днями очікування.",
+"arrows": [
+{
+"from": 3,
+"to": 2,
+"label": "останній знімок",
+"kind": "local",
+"back": false
+},
+{
+"from": 3,
+"to": 0,
+"label": "Чернетку декларації за 3 квартал створено: єдиний податок 147 500 грн.",
+"kind": "api",
+"back": false
+}
+],
+"payload": []
+}
+]
+}
+}

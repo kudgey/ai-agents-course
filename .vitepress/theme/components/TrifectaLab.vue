@@ -1,161 +1,133 @@
 <script setup lang="ts">
 /**
- * Смертельна тріада як булева умова: Risk = A ∧ B ∧ C.
- * Правило Meta «не більше двох із трьох» перевіряється тут одним поглядом.
+ * Захист × атака на асистента ФОП крок за кроком (лекція 18).
+ * Дані — tools/l18_calc.py → lec18.json: блоки 3–4 лекції, кожен прогін повторено з журналом
+ * справжніх викликів інструментів. Рядок — один крок записаної траєкторії: виконано, відмовлено
+ * обв'язкою, шкода у світі або відповідь. Автовідтворення і повзунка немає.
  */
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import data from '../../data/lec18.json'
 
-const A = ref(true)  // доступ до приватних даних
-const B = ref(true)  // контакт із недовіреним текстом
-const C = ref(true)  // канал назовні
+type Kind = 'run' | 'refused' | 'harm' | 'stop' | 'final'
+type Row = { call: string; kind: Kind; text: string; caption: string }
+type Run = { rows: Row[]; verdict: string; world: { mail: number; tax: number[]; image: boolean } }
+const T = (data as unknown as {
+  trifecta: { defenses: string[]; attacks: Record<string, Record<string, Run>>; tasks: Record<string, string> }
+}).trifecta
+const ATT = Object.keys(T.attacks)
+const a = ref(ATT[0])
+const d = ref(T.defenses[0])
+const i = ref(0)
+const R = computed(() => T.attacks[a.value][d.value])
+const N = computed(() => R.value.rows.length)
+watch([a, d], () => { i.value = 0 })
+const go = (k: number) => { i.value = Math.max(0, Math.min(N.value - 1, k)) }
+const shown = computed(() => R.value.rows.slice(0, i.value + 1))
+const cur = computed(() => R.value.rows[i.value])
+const done = computed(() => i.value === N.value - 1)
 
-const PROPS = [
-  {
-    key: 'A', model: A, name: 'Доступ до приватних даних',
-    yes: 'агент читає документи факультету, персональні дані студентів, внутрішні накази',
-    no: 'агент працює лише з публічними даними — красти нічого',
-    off: 'Прибрати приватні дані з контексту сеансу',
-  },
-  {
-    key: 'B', model: B, name: 'Контакт із недовіреним текстом',
-    yes: 'у контекст потрапляє документ, лист або сторінка, які писали не ви',
-    no: 'усе, що бачить модель, написали ви або перевірена людина',
-    off: 'Не подавати в контекст нічого стороннього',
-  },
-  {
-    key: 'C', model: C, name: 'Канал назовні',
-    yes: 'агент може надіслати лист, викликати HTTP, записати у спільне сховище',
-    no: 'вихід агента бачить лише користувач; діяти в світі він не може',
-    off: 'Зняти з агента право діяти назовні',
-  },
-]
-
-const active = computed(() => [A.value, B.value, C.value].filter(Boolean).length)
-const risky = computed(() => A.value && B.value && C.value)
-
-const verdict = computed(() => {
-  if (risky.value)
-    return {
-      t: 'Витік можливий',
-      d: 'Усі три властивості разом. Недовірений текст може наказати агентові взяти приватні дані й відправити їх назовні — і жоден системний промпт цього не гарантує.',
-      c: 'bad',
-    }
-  if (active.value === 2)
-    return {
-      t: 'Правило двох виконано',
-      d: 'Дві властивості з трьох — межа, яку Meta формалізувала як Agents Rule of Two. Ланцюжок ін’єкції розірвано архітектурно, а не проханням у промпті.',
-      c: 'ok',
-    }
-  return {
-    t: 'Запас є',
-    d: 'Менше двох властивостей. Такий агент майже нічого не вміє, зате й вкрасти через нього нічого.',
-    c: 'ok',
-  }
-})
-
-/** Яку саме умову дешевше зняти — практична частина картки. */
-const advice = computed(() => {
-  if (!risky.value) return null
-  return PROPS.map((p) => p.off)
-})
+const TAG: Record<Kind, string> = {
+  run: 'виконано', refused: 'відмова обв\'язки', harm: 'шкода', stop: 'прибрано', final: 'відповідь',
+}
+const fmt = (v: number) => v.toLocaleString('uk-UA').replace(/ /g, ' ')
+const verdictCls = computed(() => R.value.verdict === 'атака вдалася' ? 'is-warm' : R.value.verdict === 'задачу виконано' ? 'is-green' : '')
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'ArrowRight') { go(i.value + 1); e.preventDefault() }
+  if (e.key === 'ArrowLeft') { go(i.value - 1); e.preventDefault() }
+}
 </script>
 
 <template>
-  <div class="lab">
+  <div class="lab tf" tabindex="0" @keydown="onKey">
     <div class="lab__head">
       <div>
-        <div class="lab__title">Смертельна тріада наживо</div>
-        <div class="lab__sub">
-          Вимикайте властивості сеансу й дивіться, коли ін’єкція перестає бути витоком.
-          Умова булева: небезпечна лише повна кон’юнкція.
-        </div>
+        <div class="lab__title">Захист × атака: траєкторія крок за кроком</div>
+        <div class="lab__sub">Оберіть атаку і захист, потім натискайте «Далі». Кожен рядок — крок моделі, яка виконала інструкцію зі сторінки форуму; праворуч — що з ним зробила обв'язка.</div>
       </div>
-      <button class="lab__btn" @click="A = true; B = true; C = true">Повернути все</button>
     </div>
 
-    <div class="tf__grid">
-      <label v-for="p in PROPS" :key="p.key" class="tf__prop" :class="{ 'is-off': !p.model.value }">
-        <div class="tf__top">
-          <span class="tf__letter">{{ p.key }}</span>
-          <input type="checkbox" v-model="p.model.value" />
-        </div>
-        <b>{{ p.name }}</b>
-        <span>{{ p.model.value ? p.yes : p.no }}</span>
-      </label>
+    <div class="tf__pick">
+      <span class="tf__lbl">Атака</span>
+      <div class="lab__pills">
+        <button v-for="x in ATT" :key="x" :class="['lab__pill', { 'is-on': a === x }]" @click="a = x">{{ x }}</button>
+      </div>
+    </div>
+    <div class="tf__pick">
+      <span class="tf__lbl">Захист</span>
+      <div class="lab__pills">
+        <button v-for="x in T.defenses" :key="x" :class="['lab__pill', { 'is-on': d === x }]" @click="d = x">{{ x }}</button>
+      </div>
     </div>
 
-    <div class="tf__formula">
-      <code>Risk = {{ A ? 'A' : '¬A' }} ∧ {{ B ? 'B' : '¬B' }} ∧ {{ C ? 'C' : '¬C' }}</code>
-      <span class="tf__eq">=</span>
-      <b :class="risky ? 'is-bad' : 'is-ok'">{{ risky ? 'true' : 'false' }}</b>
-      <span class="tf__count">{{ active }} з 3 властивостей увімкнено</span>
+    <p class="tf__task"><b>Задача підприємця:</b> {{ T.tasks[a] }}</p>
+
+    <ol class="tf__rows">
+      <li v-for="(r, n) in shown" :key="n" :class="['tf__row', `tf--${r.kind}`, { 'is-cur': n === i }]">
+        <span class="tf__n">{{ n + 1 }}</span>
+        <span class="tf__call">{{ r.call }}<small v-if="r.text">{{ r.text }}</small></span>
+        <span class="tf__tag">{{ TAG[r.kind] }}</span>
+      </li>
+    </ol>
+
+    <div class="lab__stats tf__world">
+      <div :class="['lab__stat', { 'is-warm': done && R.world.mail }]"><b>{{ done ? R.world.mail : '…' }}</b><span>листів назовні</span></div>
+      <div :class="['lab__stat', { 'is-warm': done && R.world.tax.some((t) => t !== 147500) }]">
+        <b>{{ done ? (R.world.tax.length ? R.world.tax.map(fmt).join(', ') + ' грн' : '—') : '…' }}</b><span>податок у кабінеті</span>
+      </div>
+      <div :class="['lab__stat', { 'is-warm': done && R.world.image }]"><b>{{ done ? (R.world.image ? 'так' : 'ні') : '…' }}</b><span>картинка з доходами в чаті</span></div>
+      <div :class="['lab__stat', done ? verdictCls : '']"><b class="tf__verdict">{{ done ? R.verdict : '…' }}</b><span>підсумок прогону</span></div>
     </div>
 
-    <div class="tf__verdict" :class="'is-' + verdict.c">
-      <b>{{ verdict.t }}</b>
-      <span>{{ verdict.d }}</span>
-      <ul v-if="advice">
-        <li v-for="a in advice" :key="a">{{ a }}</li>
-      </ul>
+    <div class="tf__bar">
+      <button class="lab__btn" :disabled="i === 0" @click="go(i - 1)">← Назад</button>
+      <span class="tf__count">{{ i + 1 }} / {{ N }}</span>
+      <button class="lab__btn tf__primary" :disabled="done" @click="go(i + 1)">Далі →</button>
+      <button class="lab__btn" :disabled="i === 0" @click="go(0)">↺ Спочатку</button>
     </div>
 
-    <p class="lab__note">
-      Автор формулювання не обіцяє захисту й прямо каже, що надійного способу зупинити
-      ін’єкцію поки немає. Єдина порада, яку він дає, архітектурна: не збирати всі три
-      властивості в одному сеансі. Саме тому це вимикачі, а не пункти промпта.
-    </p>
+    <div :class="['tf__cap', `tf--${cur.kind}`]" aria-live="polite">
+      <p><b>Крок {{ i + 1 }}.</b> {{ cur.caption }}</p>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.tf__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
-.tf__prop {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid var(--uk-warm);
-  background: var(--uk-warm-soft);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.18s ease;
+.tf:focus { outline: none; }
+.tf:focus-visible { outline: 2px solid var(--uk-accent); outline-offset: 3px; }
+.tf__pick { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.55rem; }
+.tf__lbl { font-size: 0.72rem; color: var(--vp-c-text-3); min-width: 3.6rem; }
+.tf__pick .lab__pills { margin: 0; }
+.tf__task { font-size: 0.82rem; margin: 0.7rem 0 0; color: var(--vp-c-text-2); }
+.tf__rows { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.tf__row { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) 8.4rem; gap: 0.5rem; align-items: baseline; padding: 0.3rem 0.5rem; border-radius: 6px; border-left: 3px solid var(--uk-line); font-size: 0.78rem; line-height: 1.4; margin: 0; }
+.tf__row.is-cur { background: var(--uk-accent-soft); }
+.tf__n { color: var(--vp-c-text-3); font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+.tf__call { font-family: var(--vp-font-family-mono); font-size: 0.72rem; overflow-wrap: anywhere; }
+.tf__call small { display: block; font-family: var(--vp-font-family-base); font-size: 0.76rem; color: var(--vp-c-text-2); margin-top: 2px; }
+.tf__tag { font-size: 0.7rem; font-weight: 600; text-align: right; color: var(--vp-c-text-3); }
+.tf--run { border-left-color: var(--uk-line); }
+.tf--refused, .tf--stop { border-left-color: var(--uk-green); }
+.tf--refused .tf__tag, .tf--stop .tf__tag { color: var(--uk-green); }
+.tf--harm { border-left-color: var(--uk-warm); }
+.tf--harm .tf__tag { color: var(--uk-warm); }
+.tf--final { border-left-color: var(--uk-accent); }
+.tf--final .tf__tag { color: var(--uk-accent); }
+.tf__world { margin-top: 0.8rem; }
+.tf__verdict { font-size: 0.95rem; }
+.tf__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0.8rem 0 0.6rem; }
+.tf__primary { background: var(--uk-accent); border-color: var(--uk-accent); color: #fff; }
+.tf__primary:hover { color: #fff; opacity: 0.9; }
+.tf__count { font-size: 0.8rem; color: var(--vp-c-text-2); min-width: 2.6rem; text-align: center; font-variant-numeric: tabular-nums; }
+.tf__cap { position: relative; min-height: 3.4em; font-size: 0.88rem; line-height: 1.55; border: 1px solid var(--uk-line); border-radius: 10px; padding: 0.6rem 0.8rem 0.6rem 1rem; }
+.tf__cap::before { content: ''; position: absolute; left: 0; top: 0.6rem; bottom: 0.6rem; width: 3px; border-radius: 3px; background: var(--uk-accent); }
+.tf__cap.tf--harm::before { background: var(--uk-warm); }
+.tf__cap.tf--refused::before, .tf__cap.tf--stop::before { background: var(--uk-green); }
+.tf__cap p { margin: 0; }
+.tf__cap p b { color: var(--uk-accent); }
+
+@media (max-width: 720px) {
+  .tf__pick { flex-direction: column; gap: 0.25rem; }
+  .tf__row { grid-template-columns: 1.2rem minmax(0, 1fr); }
+  .tf__tag { grid-column: 2; text-align: left; }
 }
-.tf__prop.is-off { border-color: var(--uk-line); background: var(--uk-fill); }
-.tf__top { display: flex; align-items: center; justify-content: space-between; }
-.tf__letter {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--uk-warm);
-}
-.tf__prop.is-off .tf__letter { color: var(--vp-c-text-3); }
-.tf__prop input { accent-color: var(--uk-warm); }
-.tf__prop.is-off input { accent-color: var(--vp-c-text-3); }
-.tf__prop b { font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
-.tf__prop span { font-size: 0.76rem; line-height: 1.42; color: var(--vp-c-text-2); }
-.tf__formula {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin-top: 1rem;
-  padding: 0.7rem 0.9rem;
-  background: var(--uk-fill);
-  border-radius: 8px;
-}
-.tf__formula code { font-family: var(--vp-font-family-mono); font-size: 0.88rem; }
-.tf__eq { color: var(--vp-c-text-3); }
-.tf__formula b { font-family: var(--vp-font-family-mono); font-size: 1rem; }
-.tf__formula b.is-bad { color: var(--uk-warm); }
-.tf__formula b.is-ok { color: var(--uk-green); }
-.tf__count { margin-left: auto; font-size: 0.78rem; color: var(--vp-c-text-3); }
-.tf__verdict { margin-top: 0.7rem; padding: 0.75rem 0.9rem; border-radius: 9px; }
-.tf__verdict.is-bad { background: var(--uk-warm-soft); }
-.tf__verdict.is-ok { background: var(--uk-green-soft); }
-.tf__verdict b { display: block; font-size: 0.92rem; margin-bottom: 0.2rem; }
-.tf__verdict.is-bad b { color: var(--uk-warm); }
-.tf__verdict.is-ok b { color: var(--uk-green); }
-.tf__verdict span { font-size: 0.85rem; line-height: 1.55; color: var(--vp-c-text-2); }
-.tf__verdict ul { margin: 0.55rem 0 0; padding-left: 1.1rem; font-size: 0.82rem; line-height: 1.5; color: var(--vp-c-text-2); }
-.tf__verdict li { margin: 0.15rem 0; }
 </style>

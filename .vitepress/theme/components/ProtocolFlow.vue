@@ -1,32 +1,47 @@
 <script setup lang="ts">
 /**
- * Покрокова схема взаємодії «від питання до відповіді» для MCP і A2A (лекція 13).
- * Учасники — постійні колонки; кожен крок підсвічує свої стрілки, під схемою — текст кроку
- * і повідомлення, що йдуть по дроту. Дані — tools/l13_wire.py → lec13.json: повідомлення MCP
- * записані зі stdio сервера лекції, повідомлення A2A — ті самі блоки, що в тексті лекції.
+ * Покрокова схема взаємодії: учасники — постійні колонки, кожен крок підсвічує свої стрілки,
+ * під схемою — текст кроку і те, що передається. Схеми:
+ *   mcp, a2a — лекція 13 (tools/l13_wire.py → lec13.json: MCP записано зі stdio сервера лекції);
+ *   durable  — лекція 14 (tools/l14_calc.py → lec14.json: процес, журнал подій, падіння);
+ *   hitl     — лекція 15 (tools/l15_calc.py → lec15.json: interrupt(), база, продовження);
+ *   multi    — лекція 16 (tools/l16_calc.py → lec16.json: оркестратор і два субагенти);
+ *   inject   — лекція 18 (tools/l18_calc.py → lec18.json: непряма ін'єкція через корпус пошуку).
  * Крок 0 — уся схема одразу. Автовідтворення і повзунка немає: лише «Назад», «Далі», «Спочатку».
  */
 import { ref, computed } from 'vue'
-import data from '../../data/lec13.json'
+import lec13 from '../../data/lec13.json'
+import lec14 from '../../data/lec14.json'
+import lec15 from '../../data/lec15.json'
+import lec16 from '../../data/lec16.json'
+import lec18 from '../../data/lec18.json'
 
 type Arrow = { from: number; to: number; label: string; kind: 'proto' | 'api' | 'local' | 'opaque'; back: boolean }
 type Payload = { label: string; src: string; json: string }
 type Step = { text: string; arrows: Arrow[]; payload: Payload[] }
 type Lane = { name: string; sub: string; opaque?: boolean }
-type Flow = { lanes: Lane[]; steps: Step[] }
+type Flow = { lanes: Lane[]; steps: Step[]; title?: string; sub?: string; legend?: string[][] }
 
-const props = defineProps<{ flow: 'mcp' | 'a2a' }>()
-const F = (data as Record<string, Flow>)[props.flow]
+const props = defineProps<{ flow: string }>()
+const FLOWS: Record<string, Flow> = {
+  ...(lec13 as unknown as Record<string, Flow>),
+  durable: (lec14 as unknown as { durable: Flow }).durable,
+  hitl: (lec15 as unknown as { hitl: Flow }).hitl,
+  multi: (lec16 as unknown as { multi: Flow }).multi,
+  inject: (lec18 as unknown as { inject: Flow }).inject,
+}
+const F = FLOWS[props.flow]
 const N = F.steps.length
 
-const TITLE = {
+const TITLE = F.title ?? ({
   mcp: 'MCP від питання до відповіді: хост, модель і сервер fop-books',
   a2a: 'A2A від прохання до результату: асистент фірми і агент банку',
-}[props.flow]
-const LEGEND = {
+} as Record<string, string>)[props.flow]
+const SUB = F.sub ?? 'Кожна стрілка — одне повідомлення. Натискайте «Далі»: під схемою з\'явиться, що саме йде по дроту на цьому кроці.'
+const LEGEND = F.legend ?? ({
   mcp: [['proto', 'повідомлення MCP'], ['api', 'API моделі'], ['local', 'поза протоколом']],
   a2a: [['proto', 'повідомлення A2A'], ['local', 'поза протоколом'], ['opaque', 'невидиме для асистента']],
-}[props.flow]
+} as Record<string, string[][]>)[props.flow]
 
 const i = ref(0)
 const go = (k: number) => { i.value = Math.max(0, Math.min(N, k)) }
@@ -63,12 +78,14 @@ function cls(r: Row) {
 }
 function path(r: Row) {
   const x1 = lx(r.a.from), x2 = lx(r.a.to)
-  if (r.a.from === r.a.to) return `M${x1},${r.y - 6} h34 v16 h-30`
+  // петля на крайній правій колонці малюється вліво, інакше підпис виходить за межі схеми
+  if (r.a.from === r.a.to) return r.a.from === nl - 1 ? `M${x1},${r.y - 6} h-34 v16 h30` : `M${x1},${r.y - 6} h34 v16 h-30`
   const d = x2 > x1 ? -7 : 7
   return `M${x1},${r.y} L${x2 + d},${r.y}`
 }
 function labelX(r: Row) {
-  return r.a.from === r.a.to ? lx(r.a.from) + 40 : (lx(r.a.from) + lx(r.a.to)) / 2
+  if (r.a.from === r.a.to) return r.a.from === nl - 1 ? lx(r.a.from) - 40 : lx(r.a.from) + 40
+  return (lx(r.a.from) + lx(r.a.to)) / 2
 }
 
 const cur = computed(() => (i.value ? F.steps[i.value - 1] : null))
@@ -92,7 +109,7 @@ function onKey(e: KeyboardEvent) {
     <div class="lab__head">
       <div>
         <div class="lab__title">{{ TITLE }}</div>
-        <div class="lab__sub">Кожна стрілка — одне повідомлення. Натискайте «Далі»: під схемою з'явиться, що саме йде по дроту на цьому кроці.</div>
+        <div class="lab__sub">{{ SUB }}</div>
       </div>
     </div>
 
@@ -130,7 +147,7 @@ function onKey(e: KeyboardEvent) {
           <path :d="path(r)" :class="['pf__line', `pf--${r.a.kind}`, { 'is-back': r.a.back }]"
             :marker-end="`url(#pf-${flow}-${r.a.kind})`" fill="none" />
           <text v-if="r.a.label" :x="labelX(r)" :y="r.y - 5"
-            :class="['pf__lab', { 'is-left': r.a.from === r.a.to }]">{{ r.a.label }}</text>
+            :class="['pf__lab', { 'is-left': r.a.from === r.a.to && r.a.from !== nl - 1, 'is-right': r.a.from === r.a.to && r.a.from === nl - 1 }]">{{ r.a.label }}</text>
         </g>
       </svg>
     </div>
@@ -192,6 +209,7 @@ function onKey(e: KeyboardEvent) {
 .pf__line.is-back { stroke-dasharray: 6 4; }
 .pf__lab { text-anchor: middle; font-size: 11.5px; fill: var(--vp-c-text-1); }
 .pf__lab.is-left { text-anchor: start; }
+.pf__lab.is-right { text-anchor: end; }
 .pf__row.is-on .pf__lab { font-weight: 600; }
 .pf__num { fill: var(--uk-fill); stroke: var(--uk-line); }
 .pf__row.is-on .pf__num { fill: var(--uk-accent); stroke: var(--uk-accent); }

@@ -92,5 +92,20 @@
   "https://platform.claude.com/docs/images/tool_choice.svg": "/figs/ext/anthropic-efcc69-tool_choice.png",
   "https://modelcontextprotocol.io/images/mcp-simple-diagram.png": "/figs/ext/mcp-3d76a1-mcp-simple-diagram.png",
   "https://blog.modelcontextprotocol.io/posts/images/mcp-turns-two/mcp-timeline.png": "/figs/ext/mcp-70457e-mcp-timeline.png",
-  "https://a2a-protocol.org/latest/assets/a2a-mcp-readme.png": "/figs/ext/a2a-4041b8-a2a-mcp-readme.png"
+  "https://a2a-protocol.org/latest/assets/a2a-mcp-readme.png": "/figs/ext/a2a-4041b8-a2a-mcp-readme.png",
+  "https://assets.claude.com/614d9e48dd7fdba4d52f7ab3f12129793f337d01.png": "/figs/ext/anthropic-7cd371-614d9e48dd7fdba4d52f7ab3f12129793f337d01.png",
+  "https://arxiv.org/html/2503.03704v5/figures/MINJA.png": "/figs/ext/arxiv-eded7f-MINJA.png",
+  "https://arxiv.org/html/2304.03442v2/figures/figure_retrieval2.png": "/figs/ext/arxiv-7b5111-figure_retrieval2.png",
+  "https://docs.temporal.io/diagrams/workflow-execution-swim-lane-01.svg": "/figs/ext/temporal-2dd7fc-workflow-execution-swim-lane-01.svg",
+  "https://raw.githubusercontent.com/langchain-ai/docs/main/src/oss/images/agent_workflow.png": "/figs/ext/langgraph-93023c-agent_workflow.png",
+  "https://raw.githubusercontent.com/langchain-ai/docs/main/src/oss/images/re_play.png": "/figs/ext/langgraph-adf6a3-re_play.png",
+  "https://raw.githubusercontent.com/langchain-ai/docs/main/src/oss/images/approve-or-reject.png": "/figs/ext/langgraph-acb124-approve-or-reject.png",
+  "https://adk.dev/assets/workflow-design.svg": "/figs/ext/adk-e0d123-workflow-design.png",
+  "https://raw.githubusercontent.com/langchain-ai/langgraph/0.6.0/docs/docs/concepts/img/multi_agent/architectures.png": "/figs/ext/langgraph-d8f0b0-architectures.png",
+  "https://cdn.sanity.io/images/2mc9cv2v/production/721e44474051c62156e15b5ffb1a249c996f0607-1404x1228.png": "/figs/ext/cognition-42db40-721e44474051c62156e15b5ffb1a249c996f0607-1404x1228.png",
+  "https://arxiv.org/html/2512.08296v3/agent-scaling_main_v7.png": "/figs/ext/arxiv-ff4464-agent-scaling_main_v7.png",
+  "https://assets.claude.com/0205b36f9639fc27f2f6566f73cb56b06f59d555.png": "/figs/ext/anthropic-d1a323-0205b36f9639fc27f2f6566f73cb56b06f59d555.png",
+  "https://assets.claude.com/3ddac5be07a0773922ec9df06afec55922f8194a.png": "/figs/ext/anthropic-51714e-3ddac5be07a0773922ec9df06afec55922f8194a.png",
+  "https://assets.claude.com/bd42e7b2f3e9bb5218142796d3ede4816588dec0.png": "/figs/ext/anthropic-b0558b-bd42e7b2f3e9bb5218142796d3ede4816588dec0.png",
+  "https://static.simonwillison.net/static/2025/lethaltrifecta.jpg": "/figs/ext/l18-9a0550-lethaltrifecta.jpg"
 }

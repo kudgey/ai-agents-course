@@ -1,163 +1,113 @@
 <script setup lang="ts">
 /**
- * Ціна другого агента: канали координації і токени.
- * Кількість каналів рахується за топологією, витрата токенів — множенням
- * контексту на кожного учасника, і саме вона пояснює більшість «приросту».
+ * Розбір траси мультиагентного асистента ФОП крок за кроком (лекція 16).
+ * Дані — tools/l16_calc.py → lec16.json: третій блок лекції, питання про строк декларації.
+ * Субагент «строки» шукає 9 разів, оркестратор відповідає датою без джерела.
+ * Кожен рядок позначено: новий документ, повтор (MAST FM-1.3), порожньо,
+ * кінець без відповіді (FM-1.5), неперевірена відповідь (FM-3.2).
+ * Автовідтворення і повзунка немає: «Назад», «Далі», «Спочатку».
  */
 import { ref, computed } from 'vue'
+import data from '../../data/lec16.json'
 
-const TOPOLOGIES = [
-  {
-    id: 'mesh', name: 'Мережа',
-    channels: (n: number) => (n * (n - 1)) / 2,
-    note: 'кожен говорить із кожним',
-  },
-  {
-    id: 'super', name: 'Supervisor',
-    channels: (n: number) => Math.max(0, n - 1),
-    note: 'усе через координатора',
-  },
-  {
-    id: 'hier', name: 'Ієрархія',
-    channels: (n: number) => Math.round(n * Math.log2(Math.max(2, n))),
-    note: 'рівні по гілках',
-  },
-]
+type Flag = 'new' | 'repeat' | 'none' | 'stop' | 'unverified'
+type Row = { agent: string; call: string; obs: string; flag: Flag; caption: string }
+const T = (data as unknown as { trace: { task: string; rows: Row[] } }).trace
+const N = T.rows.length
+const i = ref(0)
+const go = (k: number) => { i.value = Math.max(0, Math.min(N - 1, k)) }
+const shown = computed(() => T.rows.slice(0, i.value + 1))
+const cur = computed(() => T.rows[i.value])
 
-const n = ref(4)
-const topo = ref('super')
-const ctx = ref(4000)     // токенів контексту на агента
-const isolated = ref(true)
-
-const t = computed(() => TOPOLOGIES.find((x) => x.id === topo.value)!)
-const channels = computed(() => t.value.channels(n.value))
-
-/** Ізоляція контексту — справжня причина виграшу; без неї кожен тягне весь контекст. */
-const tokens = computed(() =>
-  isolated.value ? ctx.value * n.value : ctx.value * n.value * n.value
-)
-const single = computed(() => ctx.value)
-const factor = computed(() => tokens.value / single.value)
-
-const verdict = computed(() => {
-  if (n.value === 1) return { t: 'Один агент: координувати нема кого', c: 'green' }
-  if (!isolated.value)
-    return {
-      t: 'Без ізоляції контексту другий агент не додає нічого, крім витрат',
-      c: 'warm',
-    }
-  if (channels.value > 8)
-    return { t: 'Каналів забагато: атрибувати відмову стане важко', c: 'warm' }
-  return { t: 'Розділення виправдане, якщо підзадачі справді незалежні', c: 'green' }
-})
-
-const W = 300, H = 150
-const pts = computed(() =>
-  Array.from({ length: n.value }, (_, i) => {
-    const a = (i / n.value) * Math.PI * 2 - Math.PI / 2
-    return { x: W / 2 + Math.cos(a) * 52, y: H / 2 + Math.sin(a) * 52 }
-  })
-)
-const edges = computed(() => {
-  const p = pts.value
-  const out: { x1: number; y1: number; x2: number; y2: number }[] = []
-  if (topo.value === 'mesh') {
-    for (let i = 0; i < p.length; i++)
-      for (let j = i + 1; j < p.length; j++)
-        out.push({ x1: p[i].x, y1: p[i].y, x2: p[j].x, y2: p[j].y })
-  } else {
-    for (let i = 1; i < p.length; i++)
-      out.push({ x1: W / 2, y1: H / 2, x2: p[i].x, y2: p[i].y })
-  }
-  return out
-})
+const TAG: Record<Flag, string> = {
+  new: 'новий документ',
+  repeat: 'повтор · FM-1.3',
+  none: 'порожньо',
+  stop: 'без відповіді · FM-1.5',
+  unverified: 'не перевірено · FM-3.2',
+}
+const count = (f: Flag) => shown.value.filter((r) => r.flag === f).length
+const searches = computed(() => shown.value.filter((r) => r.call.startsWith('search_docs')).length)
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'ArrowRight') { go(i.value + 1); e.preventDefault() }
+  if (e.key === 'ArrowLeft') { go(i.value - 1); e.preventDefault() }
+}
 </script>
 
 <template>
-  <div class="lab">
+  <div class="lab ma" tabindex="0" @keydown="onKey">
     <div class="lab__head">
       <div>
-        <div class="lab__title">Що множиться разом із другим агентом</div>
-        <div class="lab__sub">
-          Канали координації і витрата токенів ростуть швидше за користь.
-          Питання не «скільки агентів», а «чи ізольований контекст».
-        </div>
+        <div class="lab__title">Траса: «{{ T.task }}»</div>
+        <div class="lab__sub">Оркестратор доручив питання субагенту «строки». Натискайте «Далі»: кожен рядок — один виклик, праворуч — що він повернув і яку відмову MAST це показує.</div>
       </div>
     </div>
 
-    <div class="lab__pills">
-      <button
-        v-for="x in TOPOLOGIES" :key="x.id"
-        class="lab__pill" :class="{ 'is-on': topo === x.id }" @click="topo = x.id"
-      >{{ x.name }}</button>
+    <div class="lab__stats ma__stats">
+      <div class="lab__stat"><b>{{ searches }}</b><span>пошуків</span></div>
+      <div class="lab__stat is-green"><b>{{ count('new') }}</b><span>нових документів</span></div>
+      <div class="lab__stat is-warm"><b>{{ count('repeat') }}</b><span>повторів</span></div>
+      <div class="lab__stat"><b>{{ count('none') }}</b><span>без результату</span></div>
     </div>
 
-    <div class="lab__controls">
-      <label class="lab__ctl">
-        <span>Агентів <b>{{ n }}</b></span>
-        <input v-model.number="n" type="range" min="1" max="10" step="1" />
-      </label>
-      <label class="lab__ctl">
-        <span>Контекст на агента <b>{{ (ctx / 1000).toFixed(1) }}k</b></span>
-        <input v-model.number="ctx" type="range" min="1000" max="16000" step="500" />
-      </label>
-      <label class="lab__ctl ma__check">
-        <input type="checkbox" v-model="isolated" />
-        <span>Контекст ізольований</span>
-      </label>
+    <ol class="ma__rows">
+      <li v-for="(r, n) in shown" :key="n" :class="['ma__row', `ma--${r.flag}`, { 'is-cur': n === i }]">
+        <span class="ma__agent">{{ r.agent }}</span>
+        <span class="ma__call">{{ r.call }}</span>
+        <span class="ma__obs">{{ r.obs }}</span>
+        <span class="ma__tag">{{ TAG[r.flag] }}</span>
+      </li>
+    </ol>
+
+    <div class="ma__bar">
+      <button class="lab__btn" :disabled="i === 0" @click="go(i - 1)">← Назад</button>
+      <span class="ma__count">{{ i + 1 }} / {{ N }}</span>
+      <button class="lab__btn ma__primary" :disabled="i === N - 1" @click="go(i + 1)">Далі →</button>
+      <button class="lab__btn" :disabled="i === 0" @click="go(0)">↺ Спочатку</button>
+      <span class="ma__dots" aria-hidden="true"><i v-for="k in N" :key="k" :class="{ 'is-on': i === k - 1, 'is-done': i > k - 1 }" @click="go(k - 1)"></i></span>
     </div>
 
-    <div class="ma__grid">
-      <svg :viewBox="`0 0 ${W} ${H}`" class="ma__plot" role="img" aria-label="Топологія">
-        <line v-for="(e, i) in edges" :key="i" :x1="e.x1" :y1="e.y1" :x2="e.x2" :y2="e.y2"
-              stroke="var(--uk-accent)" stroke-width="1" opacity="0.5" />
-        <circle v-if="topo !== 'mesh' && n > 1" :cx="W / 2" :cy="H / 2" r="9"
-                fill="var(--uk-accent)" />
-        <circle v-for="(p, i) in pts" :key="i" :cx="p.x" :cy="p.y" r="7"
-                fill="var(--uk-green)" />
-      </svg>
-
-      <div>
-        <div class="lab__stats ma__stats">
-          <div class="lab__stat" :class="{ 'is-warm': channels > 8 }">
-            <b>{{ channels }}</b><span>каналів координації</span>
-          </div>
-          <div class="lab__stat" :class="{ 'is-warm': factor > 6 }">
-            <b>{{ factor.toFixed(0) }}×</b><span>токенів проти одного агента</span>
-          </div>
-          <div class="lab__stat"><b>{{ (tokens / 1000).toFixed(0) }}k</b><span>токенів на задачу</span></div>
-        </div>
-        <div class="ma__note">{{ t.note }}</div>
-      </div>
+    <div :class="['ma__cap', `ma--${cur.flag}`]" aria-live="polite">
+      <p><b>Крок {{ i + 1 }}.</b> {{ cur.caption }}</p>
     </div>
-
-    <div class="ma__verdict" :class="'is-' + verdict.c">{{ verdict.t }}</div>
-
-    <p class="lab__note">
-      Зніміть ізоляцію контексту — витрата зросте квадратично, бо кожен агент тягне все,
-      що бачать інші. Виміряні прирости мультиагентних збірок значною мірою пояснюються
-      саме витратою токенів, тому порівняння без вирівняного бюджету нічого не доводить.
-    </p>
   </div>
 </template>
 
 <style scoped>
-.ma__check { display: flex; align-items: center; gap: 0.45rem; align-self: end; padding-bottom: 0.3rem; }
-.ma__check input { accent-color: var(--uk-accent); }
-.ma__check span { font-size: 0.82rem; color: var(--vp-c-text-2); margin: 0 !important; }
-.ma__grid { display: grid; grid-template-columns: minmax(180px, 300px) 1fr; gap: 1.1rem; align-items: center; }
-.ma__plot { width: 100%; height: auto; background: var(--uk-fill); border-radius: 8px; }
-.ma__stats { margin-top: 0; }
-.ma__note { font-size: 0.78rem; color: var(--vp-c-text-3); margin-top: 0.5rem; }
-.ma__verdict {
-  margin-top: 0.8rem;
-  font-size: 0.83rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 7px;
-}
-.ma__verdict.is-green { background: var(--uk-green-soft); color: var(--uk-green); }
-.ma__verdict.is-warm { background: var(--uk-warm-soft); color: var(--uk-warm); }
-@media (max-width: 700px) {
-  .ma__grid { grid-template-columns: 1fr; }
+.ma:focus { outline: none; }
+.ma:focus-visible { outline: 2px solid var(--uk-accent); outline-offset: 3px; }
+.ma__stats { margin-top: 0.6rem; }
+.ma__rows { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.ma__row { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) 6.6rem 9.4rem; gap: 0.5rem; align-items: baseline; padding: 0.28rem 0.5rem; border-radius: 6px; border-left: 3px solid var(--uk-line); font-size: 0.78rem; line-height: 1.35; margin: 0; }
+.ma__row.is-cur { background: var(--uk-accent-soft); }
+.ma__agent { color: var(--vp-c-text-3); font-size: 0.72rem; }
+.ma__call { font-family: var(--vp-font-family-mono); font-size: 0.72rem; overflow-wrap: anywhere; }
+.ma__obs { font-family: var(--vp-font-family-mono); font-size: 0.72rem; color: var(--vp-c-text-2); overflow-wrap: anywhere; }
+.ma__tag { font-size: 0.7rem; font-weight: 600; text-align: right; }
+.ma--new { border-left-color: var(--uk-green); }
+.ma--new .ma__tag { color: var(--uk-green); }
+.ma--repeat, .ma--stop, .ma--unverified { border-left-color: var(--uk-warm); }
+.ma--repeat .ma__tag, .ma--stop .ma__tag, .ma--unverified .ma__tag { color: var(--uk-warm); }
+.ma--none .ma__tag { color: var(--vp-c-text-3); }
+.ma--unverified .ma__obs { font-family: var(--vp-font-family-base); color: var(--vp-c-text-1); font-weight: 600; }
+.ma__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0.8rem 0 0.6rem; }
+.ma__primary { background: var(--uk-accent); border-color: var(--uk-accent); color: #fff; }
+.ma__primary:hover { color: #fff; opacity: 0.9; }
+.ma__count { font-size: 0.8rem; color: var(--vp-c-text-2); min-width: 2.6rem; text-align: center; font-variant-numeric: tabular-nums; }
+.ma__dots { display: flex; gap: 5px; align-items: center; margin-left: 0.3rem; }
+.ma__dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--uk-line); cursor: pointer; transition: width 0.2s, background 0.2s; }
+.ma__dots i.is-done { background: color-mix(in srgb, var(--uk-accent) 45%, var(--uk-line)); }
+.ma__dots i.is-on { width: 22px; background: var(--uk-accent); }
+.ma__cap { position: relative; min-height: 3.4em; font-size: 0.88rem; line-height: 1.55; border: 1px solid var(--uk-line); border-radius: 10px; padding: 0.6rem 0.8rem 0.6rem 1rem; }
+.ma__cap::before { content: ''; position: absolute; left: 0; top: 0.6rem; bottom: 0.6rem; width: 3px; border-radius: 3px; background: var(--uk-accent); }
+.ma__cap.ma--repeat::before, .ma__cap.ma--stop::before, .ma__cap.ma--unverified::before { background: var(--uk-warm); }
+.ma__cap p { margin: 0; }
+.ma__cap p b { color: var(--uk-accent); }
+
+@media (max-width: 720px) {
+  .ma__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ma__agent { grid-column: 1; }
+  .ma__tag { grid-column: 2; grid-row: 1; }
+  .ma__call, .ma__obs { grid-column: 1 / -1; }
 }
 </style>

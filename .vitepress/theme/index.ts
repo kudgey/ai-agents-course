@@ -17,6 +17,7 @@ import LatencyLab from './components/LatencyLab.vue'
 import LoadLab from './components/LoadLab.vue'
 import CILab from './components/CILab.vue'
 import PassKLab from './components/PassKLab.vue'
+import TraceLab from './components/TraceLab.vue'
 import PromptAnatomy from './components/PromptAnatomy.vue'
 import ChunkingLab from './components/ChunkingLab.vue'
 import FopParseLab from './components/FopParseLab.vue'
@@ -36,6 +37,7 @@ import MxNLab from './components/MxNLab.vue'
 import ReActLab from './components/ReActLab.vue'
 import ProtocolFlow from './components/ProtocolFlow.vue'
 import MemoryLab from './components/MemoryLab.vue'
+import RecallLab from './components/RecallLab.vue'
 import GraphLab from './components/GraphLab.vue'
 import MultiAgentLab from './components/MultiAgentLab.vue'
 import TrifectaLab from './components/TrifectaLab.vue'
@@ -63,6 +65,7 @@ export default {
   },
   enhanceApp({ app }) {
     app.component('Figure', Figure)
+    app.component('TraceLab', TraceLab)
     app.component('TokenizerLab', TokenizerLab)
     app.component('SamplingLab', SamplingLab)
     app.component('CosineLab', CosineLab)
@@ -94,6 +97,7 @@ export default {
     app.component('ReActLab', ReActLab)
     app.component('ProtocolFlow', ProtocolFlow)
     app.component('MemoryLab', MemoryLab)
+    app.component('RecallLab', RecallLab)
     app.component('GraphLab', GraphLab)
     app.component('MultiAgentLab', MultiAgentLab)
     app.component('TrifectaLab', TrifectaLab)
