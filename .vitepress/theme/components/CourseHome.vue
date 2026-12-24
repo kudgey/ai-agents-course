@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /** Головна: карта курсу за блоками. */
 import { withBase } from 'vitepress'
+import { icon } from '../../look'
 
 const BLOCKS = [
   {
@@ -90,7 +91,7 @@ const LIT = [
 <template>
   <div class="uk-hero">
     <div class="uk-hero__eyebrow">КПІ ім. Ігоря Сікорського · спеціальність F3 · бакалаврат, 4 курс · 2026/2027</div>
-    <h1>Прикладні AI-агенти та LLM-орієнтовані системи</h1>
+    <h1>Прикладні <em>AI-агенти</em> та LLM-орієнтовані системи</h1>
     <p class="uk-hero__lead">
       Вісімнадцять лекцій про те, як зібрати робочу систему навколо мовної моделі: від того,
       що модель обчислює всередині, до доказу, що зібране витримує навантаження й атаку.
@@ -100,18 +101,18 @@ const LIT = [
     <p class="uk-hero__author">Kirill Riazanovskiy, PhD</p>
   </div>
 
-  <div class="uk-blocks">
-    <section v-for="b in BLOCKS" :key="b.code" class="uk-block">
-      <div class="uk-block__tag">БЛОК {{ b.code }}</div>
-      <h3>{{ b.name }}</h3>
-      <p class="uk-block__lead">{{ b.lead }}</p>
-      <ol>
-        <li v-for="l in b.items" :key="l.id">
-          <a :href="withBase(`/lectures/${l.id}`)">{{ l.t }}</a>
-        </li>
-      </ol>
-    </section>
-  </div>
+  <section v-for="b in BLOCKS" :key="b.code" class="uk-block">
+    <div class="uk-block__tag">БЛОК {{ b.code }}</div>
+    <h2>{{ b.name }}</h2>
+    <p class="uk-block__lead">{{ b.lead }}</p>
+    <div class="uk-tiles">
+      <a v-for="l in b.items" :key="l.id" class="uk-tile" :class="'t-' + l.id" :href="withBase(`/lectures/${l.id}`)">
+        <span v-html="icon(l.id, 'lg')" />
+        <span class="uk-tile__n">Лекція {{ l.id }}</span>
+        <span class="uk-tile__t">{{ l.t }}</span>
+      </a>
+    </div>
+  </section>
 
   <section class="uk-sources">
     <h2>Джерела</h2>
@@ -152,23 +153,40 @@ const LIT = [
   font-weight: 500;
   color: var(--vp-c-text-2);
 }
-.uk-block__lead {
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--vp-c-text-3);
-  margin: 0 0 0.7rem;
-}
-.uk-block ol { list-style: decimal; }
-.uk-block ol li::marker { font-family: var(--vp-font-family-mono); font-size: 0.78rem; color: var(--vp-c-text-3); }
 
-.uk-sources { margin: 3.5rem 0 0; padding-top: 2rem; border-top: 1px solid var(--uk-line); }
-.uk-sources h2 { font-size: 1.35rem; margin: 0 0 0.6rem; border: 0; padding: 0; }
-.uk-sources h3 { font-size: 0.95rem; margin: 1.8rem 0 0.6rem; }
-.uk-sources__lead { font-size: 0.88rem; line-height: 1.6; color: var(--vp-c-text-2); max-width: 62ch; margin: 0; }
-.uk-sources__table { font-size: 0.85rem; margin: 0; }
+/* блоки курсу: заголовок розділу і картки лекцій зі значками */
+.uk-block { margin: 3.2rem 0 0; border: 0; padding: 0; background: none; border-radius: 0; transform: none !important; }
+.uk-block__tag { font-family: inherit; font-size: 14px; font-weight: 640; letter-spacing: 0; color: var(--uk-accent); }
+.uk-block h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; margin: 0.2rem 0 0.35rem; border: 0; padding: 0; }
+.uk-block__lead { font-size: 16px; line-height: 1.5; color: var(--vp-c-text-2); margin: 0 0 1.1rem; max-width: 72ch; }
+.uk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.uk-tile {
+  display: flex; flex-direction: column; gap: 6px; min-height: 196px; padding: 20px 20px 18px;
+  border-radius: 24px; background: var(--uk-card); box-shadow: var(--nd-shadow);
+  color: var(--vp-c-text-1); text-decoration: none !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.uk-tile:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 18px 44px rgba(20, 20, 60, 0.13); }
+.uk-tile__n { margin-top: auto; padding-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--tct); }
+.uk-tile__t { font-size: 16.5px; line-height: 1.3; font-weight: 640; letter-spacing: -0.01em; }
+
+.uk-sources { margin: 4rem 0 0; padding: 28px 32px 30px; border-radius: 26px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.uk-sources h2 { font-size: 24px; margin: 0 0 0.6rem; border: 0; padding: 0; letter-spacing: -0.015em; }
+.uk-sources h3 { font-size: 16px; margin: 1.8rem 0 0.6rem; }
+.uk-sources__lead { font-size: 15px; line-height: 1.6; color: var(--vp-c-text-2); max-width: 72ch; margin: 0; }
+.uk-sources__table { font-size: 14.5px; margin: 0; box-shadow: none !important; border-radius: 0 !important; }
 .uk-sources__table td:last-child { color: var(--vp-c-text-2); }
-.uk-sources__note { font-size: 0.85rem; color: var(--vp-c-text-2); margin: 0.9rem 0 0; }
+.uk-sources__note { font-size: 15px; color: var(--vp-c-text-2); margin: 1.2rem 0 0; }
 .uk-sources__lit { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
-.uk-sources__lit li { font-size: 0.85rem; line-height: 1.5; }
-.uk-sources__meta { color: var(--vp-c-text-3); font-size: 0.78rem; margin-left: 0.45rem; }
+.uk-sources__lit li { font-size: 15px; line-height: 1.5; }
+.uk-sources__meta { color: var(--vp-c-text-3); font-size: 13.5px; margin-left: 0.45rem; }
+
+@media (max-width: 640px) {
+  .uk-tiles { grid-template-columns: 1fr; gap: 10px; }
+  .uk-tile { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px; border-radius: 20px; }
+  .uk-tile__n { margin: 0; padding: 0; flex: 1; }
+  .uk-tile__t { flex-basis: 100%; }
+  .uk-block h2 { font-size: 24px; }
+  .uk-sources { padding: 20px 16px 22px; border-radius: 22px; }
+}
 </style>

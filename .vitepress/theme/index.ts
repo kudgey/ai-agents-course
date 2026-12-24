@@ -1,7 +1,10 @@
 import DefaultTheme from 'vitepress/theme'
-import type { Theme } from 'vitepress'
-import { h } from 'vue'
+import { useData, type Theme } from 'vitepress'
+import { defineComponent, h } from 'vue'
 import './style.css'
+import './look.css'
+import './design.css'
+import { icon, lookKey } from '../look'
 
 import Figure from './components/Figure.vue'
 import PresToggle from './components/PresToggle.vue'
@@ -58,11 +61,17 @@ import CourseHome from './components/CourseHome.vue'
 
 export default {
   extends: DefaultTheme,
-  Layout() {
-    return h(DefaultTheme.Layout, null, {
-      'layout-bottom': () => h(PresToggle),
-    })
-  },
+  Layout: defineComponent({
+    setup() {
+      // Новий вигляд: кольорова пляма вгорі сторінки (aura) і великий значок лекції над заголовком.
+      const { page } = useData()
+      return () => h(DefaultTheme.Layout, null, {
+        'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
+        'doc-before': () => h('div', { class: 'nd-head', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }),
+        'layout-bottom': () => h(PresToggle),
+      })
+    },
+  }),
   enhanceApp({ app }) {
     app.component('Figure', Figure)
     app.component('TraceLab', TraceLab)

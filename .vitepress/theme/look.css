@@ -1,0 +1,21 @@
+/* Згенеровано course-gamma-2026/tools/gen_look.py — не правити руками. */
+:root, .t-home { --tc: #0a7cf0; --tc2: #6a4ce2; --tct: #0866c5; } .dark, .dark .t-home { --tct: #3b96f3; }
+.t-labs { --tc: #e8743a; --tc2: #d9487a; --tct: #b54711; } .dark .t-labs { --tct: #e97a42; }
+.t-01 { --tc: #0a7cf0; --tc2: #3f5be8; --tct: #0866c5; } .dark .t-01 { --tct: #3b96f3; }
+.t-02 { --tc: #1593e6; --tc2: #0a6fd6; --tct: #106eac; } .dark .t-02 { --tct: #2c9ee8; }
+.t-03 { --tc: #0a8fc4; --tc2: #0a6fd6; --tct: #087099; } .dark .t-03 { --tct: #2fa0cd; }
+.t-04 { --tc: #2f6bf0; --tc2: #4a49dd; --tct: #2a5fd6; } .dark .t-04 { --tct: #618ff4; }
+.t-05 { --tc: #4557e6; --tc2: #6a45dc; --tct: #4455e1; } .dark .t-05 { --tct: #7b88ed; }
+.t-06 { --tc: #5b4fe0; --tc2: #7a45dc; --tct: #5b4fe0; } .dark .t-06 { --tct: #8b82e9; }
+.t-07 { --tc: #6a4ce2; --tc2: #8a46e0; --tct: #694be0; } .dark .t-07 { --tct: #9580ea; }
+.t-08 { --tc: #7a4fe8; --tc2: #5b3fd6; --tct: #7149d8; } .dark .t-08 { --tct: #9d7dee; }
+.t-09 { --tc: #0891b2; --tc2: #0a6fd6; --tct: #06718b; } .dark .t-09 { --tct: #2da2be; }
+.t-10 { --tc: #0e8fa0; --tc2: #2f6bf0; --tct: #0b7280; } .dark .t-10 { --tct: #37a2b0; }
+.t-11 { --tc: #8a46e0; --tc2: #a63fd0; --tct: #8242d3; } .dark .t-11 { --tct: #aa78e8; }
+.t-12 { --tc: #9a45dc; --tc2: #7a3cd0; --tct: #8c3fc8; } .dark .t-12 { --tct: #b475e5; }
+.t-13 { --tc: #a642d2; --tc2: #7d3fd8; --tct: #953bbd; } .dark .t-13 { --tct: #bd73de; }
+.t-14 { --tc: #b03fc4; --tc2: #7f45e0; --tct: #9e39b0; } .dark .t-14 { --tct: #c571d3; }
+.t-15 { --tc: #c03fb4; --tc2: #8a3cd2; --tct: #a7379d; } .dark .t-15 { --tct: #cf6dc6; }
+.t-16 { --tc: #d0409a; --tc2: #9a45d6; --tct: #b13683; } .dark .t-16 { --tct: #db6cb1; }
+.t-17 { --tc: #d43f86; --tc2: #b03fc4; --tct: #b43672; } .dark .t-17 { --tct: #de6ba2; }
+.t-18 { --tc: #e0457b; --tc2: #c23a9a; --tct: #b53864; } .dark .t-18 { --tct: #e66a95; }

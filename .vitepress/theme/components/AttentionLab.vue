@@ -58,7 +58,7 @@ function heat(v: number) {
   return `hsla(230, 68%, 54%, ${(0.06 + v * 0.88).toFixed(3)})`
 }
 function textOn(v: number) {
-  return v > 0.55 ? '#fff' : 'var(--vp-c-text-1)'
+  return v > 0.9 ? '#fff' : 'var(--heat-ink)'
 }
 </script>
 
