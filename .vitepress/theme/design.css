@@ -72,7 +72,7 @@
 .nd .VPNavBar .divider { display: none; }
 .nd .VPNavBar::before { content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; transition: opacity .25s; pointer-events: none; background: linear-gradient(color-mix(in srgb, var(--vp-c-bg) 78%, transparent) 40%, transparent);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }
-.nd .VPNavBar.top::before { opacity: 0; }
+.nd .VPNavBar.top::before { opacity: 0; } .nd:has(.VPNavBar.top) .VPLocalNav::before { opacity: 0; }
 .nd .VPNavBar.screen-open { background-color: var(--vp-c-bg) !important; border-bottom: 0; }
 .nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .VPNavBarHamburger {
   background: var(--nd-glass) !important; border: 1px solid var(--nd-glass-line) !important; box-shadow: var(--nd-glass-sh); border-radius: 99px;
@@ -185,11 +185,14 @@ body .VPLocalSearchBox .search-keyboard-shortcuts { opacity: 1; color: var(--vp-
 .nd .vp-doc .cds__item, .nd .vp-doc .stp__node, .nd .vp-doc .cmp, .nd .vp-doc .rsc__item {
   border: 0; border-radius: 22px; background-color: var(--uk-card); box-shadow: var(--nd-shadow); }
 .nd .vp-doc .cds__item, .nd .vp-doc .stp__node, .nd .vp-doc .rsc__item { border-radius: 18px; }
-/* смужка кольору в картках Cards/Steps — смислова (акцент, тепле, зелене): лишаємо її, без рамки довкола */
-.nd .vp-doc .cds__item { border-left: 4px solid var(--uk-accent); }
-.nd .vp-doc .cds.is-warm .cds__item { border-left-color: var(--uk-warm); } .nd .vp-doc .cds.is-green .cds__item { border-left-color: var(--uk-green); }
-.nd .vp-doc .stp__node { border-top: 4px solid var(--uk-accent); }
-.nd .vp-doc .stp.is-warm .stp__node { border-top-color: var(--uk-warm); } .nd .vp-doc .stp.is-green .stp__node { border-top-color: var(--uk-green); }
+/* роль картки (акцент, тепле, зелене) — м'яка заливка, без кольорових смуг по краю (рішення користувача, 24.12.2026) */
+.nd .vp-doc :is(.cds__item, .stp__node) { background-color: var(--uk-accent-soft); box-shadow: none; }
+.nd .vp-doc .is-warm :is(.cds__item, .stp__node) { background-color: var(--uk-warm-soft); } .nd .vp-doc .is-green :is(.cds__item, .stp__node) { background-color: var(--uk-green-soft); }
+.nd .vp-doc .lab :is(.pv__part, .pv__doc, .rp__part) { border-left: 0; border-radius: 12px; } .nd .vp-doc .lab :is(.tf__row, .ma__row) { border-left: 0; border-radius: 10px; }
+:where(html:not(.dk-on)) .nd .vp-doc .lab :is(.tf__cap, .rl__cap, .pf__cap, .ma__cap, .tl__cap, .pk__cap, .gl__cap) { border: 0; border-radius: 14px; padding: .75rem 1rem; background: var(--uk-accent-soft); }
+:where(html:not(.dk-on)) .nd .vp-doc .lab :is(.tf--harm, .ma--repeat, .ma--stop, .ma--unverified):is(.tf__cap, .ma__cap) { background: var(--uk-warm-soft); }
+:where(html:not(.dk-on)) .nd .vp-doc .lab .tf__cap:is(.tf--refused, .tf--stop) { background: var(--uk-green-soft); }
+:where(html:not(.dk-on)) .nd .vp-doc .lab :is(.tf__cap, .rl__cap, .pf__cap, .ma__cap, .tl__cap, .pk__cap, .gl__cap)::before { content: none; }
 .nd .vp-doc .cds__item:hover, .nd .vp-doc .rsc__item:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 16px 40px rgba(20, 20, 60, .12); }
 .nd .vp-doc .cmp { overflow: hidden; } .nd .vp-doc .cmp__heads { background: var(--uk-fill); border-bottom: 0; }
 
