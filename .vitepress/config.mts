@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
+import { labsMenu } from './labs'
 import { related } from './theme/related'
 import './formulas'
 
@@ -79,9 +80,9 @@ export default defineConfig({
     outline: { level: [2, 3], label: 'На цій сторінці' },
     nav: [
       { text: 'Лекції', link: '/lectures/01', activeMatch: '^/lectures/' },
-      { text: 'Лабораторні', link: '/labs' }
+      { text: 'Лабораторні', link: '/labs', activeMatch: '^/labs' }
     ],
-    sidebar: [
+    sidebar: labsMenu([
       { text: 'Курс', items: [
         { text: "Огляд і структура", link: '/' },
         { text: "Лабораторні роботи", link: '/labs' }
@@ -134,7 +135,7 @@ export default defineConfig({
         { text: "18 · Безпека агентів і доказ готовності системи", link: "/lectures/18" }
       ]
     }
-    ],
+    ]),
     docFooter: { prev: 'Попередня лекція', next: 'Наступна лекція' },
     darkModeSwitchLabel: 'Тема',
     lightModeSwitchTitle: 'Світла тема',

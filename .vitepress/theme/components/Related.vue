@@ -6,7 +6,7 @@ import { related } from '../related'
 const { page, theme } = useData()
 const n = computed(() => /^lectures\/(\d\d)\.md$/.exec(page.value.relativePath)?.[1] ?? '')
 // «12 · Tool use і ReAct: як модель…» → «12. Tool use і ReAct»
-const titles = computed<Record<string, string>>(() => Object.fromEntries(theme.value.sidebar.flatMap((g: any) => g.items)
+const titles = computed<Record<string, string>>(() => Object.fromEntries(Object.values(theme.value.sidebar).flat().flatMap((g: any) => g.items)
   .map((i: any) => /^(\d\d) · ([^:]+)/.exec(i.text)).filter(Boolean).map((m: any) => [m[1], `${+m[1]}. ${m[2]}`])))
 const rows = computed(() => [
   { label: 'Спочатку прочитайте', to: related[n.value]?.before ?? [] },
