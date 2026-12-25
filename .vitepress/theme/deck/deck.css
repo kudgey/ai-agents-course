@@ -169,7 +169,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; } .dk-bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: linear-gradient(100deg, var(--tc), var(--tc2)); transition: width .25s; }
 .dk-nav { position: absolute; left: 16px; bottom: 12px; display: flex; gap: 6px; transition: opacity .3s; z-index: 5; }
 .dk.idle:not(.over) .dk-nav { opacity: 0; pointer-events: none; } .dk-nav:focus-within { opacity: 1 !important; }
-.dk-nav button, .dk-parts button { height: 32px; padding: 0 14px; border: 1px solid var(--nd-glass-line); border-radius: 99px; background: var(--nd-glass); box-shadow: var(--nd-glass-sh); color: var(--d-ink); font: 560 13.5px var(--nd-font); cursor: pointer; -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px); }
+.dk-nav button, .dk-parts button { height: 32px; padding: 0 14px; border: 1px solid var(--nd-glass-line); border-radius: 99px; background: var(--nd-glass); box-shadow: var(--nd-glass-sh); color: var(--d-ink); font: 560 13.5px var(--nd-font); cursor: pointer; -webkit-backdrop-filter: var(--nd-blur); backdrop-filter: var(--nd-blur); }
 .dk-nav button:nth-child(-n+2) { font-size: 20px; line-height: 1; } .dk-nav button:hover, .dk-parts button:hover { color: var(--tct); }
 .dk button:focus-visible { outline: 3px solid var(--tct); outline-offset: 2px; }
 .dk-black { position: absolute; inset: 0; background: #000; z-index: 20; }
@@ -179,7 +179,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk.over .dk-stage > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 18px; padding: 70px 24px 80px; justify-items: center; }
 .dk.over .dk-cell { position: relative; inset: auto; display: block; width: 256px; height: 144px; border-radius: 16px; overflow: hidden; box-shadow: var(--nd-shadow), 0 0 0 1px var(--vp-c-divider); background: radial-gradient(60% 70% at 12% -6%, color-mix(in srgb, var(--tc) 24%, transparent), transparent 74%), radial-gradient(60% 70% at 86% -8%, color-mix(in srgb, var(--tc2) 20%, transparent), transparent 74%), var(--vp-c-bg); cursor: pointer; } .dk.over .dk-cell * { pointer-events: none; }
 .dk.over .dk-cell.cur { outline: 3px solid var(--tct); outline-offset: 2px; } .dk.over .dk-slide { left: 0; top: 0; margin: 0; transform-origin: 0 0; transform: scale(.2); animation: none; } .dk.over .dk-slide > footer { right: 44px; font-size: 40px; color: var(--d-ink); } .dk.over .dk-slide > footer span { display: inline; }
-.dk.over .dk-nav { position: fixed; } .dk-parts { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: color-mix(in srgb, var(--vp-c-bg) 92%, transparent); z-index: 6; }
+.dk.over .dk-nav { position: fixed; } .dk-parts { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--nd-glass-thick); -webkit-backdrop-filter: var(--nd-blur-thick); backdrop-filter: var(--nd-blur-thick); z-index: 6; }
 
 /* телефон: кнопки під палець, огляд у кілька стовпців */
 .dk-turn { display: none; }

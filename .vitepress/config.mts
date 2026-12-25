@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
+import { related } from './theme/related'
 import './formulas'
 
 // Той самий base потрібен і для тегів у <head>: вони не проходять через withBase.
@@ -42,12 +43,29 @@ export default defineConfig({
   // Новий вигляд: клас сторінки nd вмикає theme/design.css, t-NN — кольори лекції (theme/look.css).
   transformPageData(page) {
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+    // Картки внизу ведуть лише між лекціями: перед першою лекцією й перед лабораторними «попередньої лекції» немає.
+    if (page.relativePath === 'lectures/01.md') page.frontmatter.prev = false
+    if (page.relativePath === 'labs.md') Object.assign(page.frontmatter, { prev: false, next: { text: 'Перейти до лекції 01 · Велика мовна модель: архітектура Transformer і поведінка в системі', link: '/lectures/01' } })
   },
   markdown: {
     math: true,
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
-    image: { lazyLoading: true }
+    image: { lazyLoading: true },
+    // Рядок «Спочатку прочитайте / Продовження теми» — під заголовком лекції.
+    config(md) {
+      md.core.ruler.push('related', (state: any) => {
+        const n = /^lectures\/(\d\d)\.md$/.exec(state.env?.relativePath || '')?.[1]
+        if (!n || !related[n]) return
+        // є вступний абзац одразу під заголовком — після нього; немає (далі рисунок) — під самим заголовком
+        const h1 = state.tokens.findIndex((t: any) => t.type === 'heading_close' && t.tag === 'h1')
+        if (h1 < 0) return
+        const at = state.tokens[h1 + 1]?.type === 'paragraph_open' ? h1 + 3 : h1
+        const tok = new state.Token('html_block', '', 0)
+        tok.content = '<Related />\n'
+        state.tokens.splice(at + 1, 0, tok)
+      })
+    }
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],

@@ -1,11 +1,12 @@
 import DefaultTheme from 'vitepress/theme'
-import { useData, type Theme } from 'vitepress'
-import { defineComponent, h } from 'vue'
+import { useData, useRoute, type Theme } from 'vitepress'
+import { defineComponent, h, nextTick, onMounted, watch } from 'vue'
 import './style.css'
 import './look.css'
 import './design.css'
 
 import Figure from './components/Figure.vue'
+import Related from './components/Related.vue'
 import PresButton from './components/PresButton.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
@@ -65,11 +66,25 @@ export default {
   extends: DefaultTheme,
   Layout: defineComponent({
     setup() {
-      // Новий вигляд: кольорова пляма вгорі сторінки (aura); над заголовком лекції — кнопка презентації.
+      // Новий вигляд: кольорова пляма вгорі сторінки (aura) і закріплений колір під меню (glow); над заголовком лекції — кнопка презентації.
       // Повноекранна презентація — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
       const { frontmatter } = useData()
+      const route = useRoute()
+      // Вікно пошуку лежить у body, тож клас кольору лекції повторюємо там; відкриту лекцію меню показує одразу.
+      const sync = async () => {
+        const b = document.body.classList
+        b.remove(...[...b].filter(c => c.startsWith('t-')))
+        const t = /\bt-\S+/.exec(frontmatter.value.pageClass || '')?.[0]
+        if (t) b.add(t)
+        await nextTick()
+        const bar = document.querySelector<HTMLElement>('.VPSidebar'), on = bar?.querySelector<HTMLElement>('.level-1.is-active')
+        if (!bar || !on) return
+        const a = bar.getBoundingClientRect(), c = on.getBoundingClientRect()
+        if (c.top < a.top + 40 || c.bottom > a.bottom - 40) bar.scrollTop += c.top - a.top - bar.clientHeight / 2
+      }
+      onMounted(() => { sync(); watch(() => route.path, sync, { flush: 'post' }) })
       return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
-        'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
+        'layout-top': () => ['aura', 'glow'].map(c => h('div', { class: c, 'aria-hidden': 'true' })),
         'doc-before': () => h(PresButton),
       })
     },
@@ -77,6 +92,7 @@ export default {
   enhanceApp({ app }) {
     app.component('Figure', Figure)
     app.component('Slide', Slide)
+    app.component('Related', Related)
     app.component('TraceLab', TraceLab)
     app.component('TokenizerLab', TokenizerLab)
     app.component('SamplingLab', SamplingLab)
