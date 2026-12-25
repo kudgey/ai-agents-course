@@ -58,7 +58,7 @@ const ctxLabel = computed(() => (ctx.value >= 1024 ? ctx.value / 1024 + 'k' : St
       <div>
         <div class="lab__title">Скільки важить KV-cache</div>
         <div class="lab__sub">
-          Формула зі слайда підставлена наживо. Пресет Llama 3.1 8B дає рівно ті числа,
+          Формула з лекції підставлена наживо. Пресет Llama 3.1 8B дає рівно ті числа,
           що в таблиці: 128 КіБ на токен і 16 ГіБ на 128k.
         </div>
       </div>

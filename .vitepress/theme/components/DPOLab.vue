@@ -24,20 +24,23 @@ const W = 420
 const H = 140
 const M_MIN = -20
 const M_MAX = 20
+// верх осі — втрата на лівому краю: крива вміщується цілком і не дає хибного плато
+const lossAt = (m: number) => Math.log(1 + Math.exp(-beta.value * m))
+const vMax = computed(() => lossAt(M_MIN))
+const py = (v: number) => H - 24 - (v / vMax.value) * (H - 40)
 const path = computed(() => {
   const pts: string[] = []
   for (let i = 0; i <= 80; i++) {
     const m = M_MIN + ((M_MAX - M_MIN) * i) / 80
-    const v = -Math.log(1 / (1 + Math.exp(-beta.value * m)))
     const x = 26 + ((m - M_MIN) / (M_MAX - M_MIN)) * (W - 40)
-    const y = H - 24 - Math.min(v, 1.2) * ((H - 40) / 1.2)
+    const y = py(lossAt(m))
     pts.push(`${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`)
   }
   return pts.join(' ')
 })
 const dotX = computed(
   () => 26 + ((Math.max(M_MIN, Math.min(M_MAX, margin.value)) - M_MIN) / (M_MAX - M_MIN)) * (W - 40))
-const dotY = computed(() => H - 24 - Math.min(loss.value, 1.2) * ((H - 40) / 1.2))
+const dotY = computed(() => py(loss.value))
 </script>
 
 <template>
@@ -57,6 +60,7 @@ const dotY = computed(() => H - 24 - Math.min(loss.value, 1.2) * ((H - 40) / 1.2
       <line x1="26" :x2="W - 14" :y1="H - 24" :y2="H - 24" class="dp__axis" />
       <path :d="path" class="dp__line" />
       <circle :cx="dotX" :cy="dotY" r="5" class="dp__dot" />
+      <text x="32" y="12" class="dp__tick">втрата, верх осі {{ vMax.toFixed(2) }}</text>
       <text x="26" :y="H - 8" class="dp__tick">розрив −20</text>
       <text :x="W - 20" :y="H - 8" class="dp__tick" text-anchor="end">+20</text>
     </svg>

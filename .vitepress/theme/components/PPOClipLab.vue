@@ -66,7 +66,7 @@ const bandW = computed(() => ((2 * eps.value) / (R_MAX - R_MIN)) * (W - 40))
       <circle :cx="dotX" :cy="dotY" r="5" class="pc__dot" />
       <text x="26" :y="H - 8" class="pc__tick">{{ R_MIN }}</text>
       <text :x="W - 20" :y="H - 8" class="pc__tick" text-anchor="end">{{ R_MAX }}</text>
-      <text :x="bandX + bandW / 2" y="22" class="pc__tick" text-anchor="middle">околи 1 ± ε</text>
+      <text :x="bandX + bandW / 2" y="22" class="pc__tick" text-anchor="middle">окіл 1 ± ε</text>
     </svg>
 
     <label class="lab__ctl">
@@ -102,12 +102,12 @@ const bandW = computed(() => ((2 * eps.value) / (R_MAX - R_MIN)) * (W - 40))
         Саме в цій смузі PPO й дозволяє політиці змінюватись.
       </template>
       <template v-else-if="state === 'clipped'">
-        Крок вийшов за околи в бік, вигідний політиці: ціль упирається
+        Крок вийшов за окіл у бік, вигідний політиці: ціль упирається
         в {{ clippedObj.toFixed(2) }} і більше не залежить від <code>ρ</code>.
         Градієнт по цій відповіді зник — стрибати далі невигідно.
       </template>
       <template v-else>
-        Крок вийшов за околи, але <b>в інший бік</b>: мінімум узяв необрізаний доданок
+        Крок вийшов за окіл, але <b>в інший бік</b>: мінімум узяв необрізаний доданок
         {{ plain.toFixed(2) }}. Обрізання тут не стримує нічого — воно заважає лише
         надто вигідним крокам, а не надто обережним.
       </template>

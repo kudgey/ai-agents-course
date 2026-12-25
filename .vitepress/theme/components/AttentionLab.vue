@@ -33,7 +33,7 @@ const scores = computed(() =>
 )
 
 const scaledScores = computed(() =>
-  scores.value.map((r) => r.map((v) => (scaled.value ? v / Math.sqrt(dk) : v) * 6))
+  scores.value.map((r) => r.map((v) => (scaled.value ? v / Math.sqrt(dk) : v)))
 )
 
 /** маска майбутнього + softmax по рядку */
@@ -125,10 +125,10 @@ function textOn(v: number) {
           <div>
             <div class="at__lbl">
               {{ scaled ? 'Поділити на √dₖ = 2' : 'Без масштабування' }}
-              <em v-if="!scaled">softmax загострюється зайве</em>
+              <em v-if="!scaled">розподіл гостріший</em>
             </div>
             <div class="at__vals">
-              <code v-for="(s, j) in scaledScores[row]" :key="j">{{ (s / 6).toFixed(2) }}</code>
+              <code v-for="(s, j) in scaledScores[row]" :key="j">{{ s.toFixed(2) }}</code>
             </div>
           </div>
         </div>
@@ -167,7 +167,8 @@ function textOn(v: number) {
     <p class="lab__note">
       Зніміть маску майбутнього — перший рядок почне дивитися вперед, і модель, навчена так,
       просто списувала б відповідь замість передбачати її. Зніміть ділення на √d<sub>k</sub> —
-      softmax загострюється, майже вся вага йде одному токену, і градієнти на навчанні гаснуть.
+      розподіл стає гострішим. Тут d<sub>k</sub> = 4, тому різниця помірна; за d<sub>k</sub> у десятки
+      й сотні добутки великі, майже вся вага йде одному токену, і градієнти на навчанні гаснуть.
     </p>
   </div>
 </template>

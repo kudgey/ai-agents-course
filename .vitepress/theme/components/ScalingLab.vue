@@ -30,9 +30,9 @@ const verdict = computed(() => {
   return { t: 'перетреновано відносно Chinchilla — так роблять навмисно, щоб здешевити inference', c: 'green' }
 })
 
-// крива L(N) при поточному D. Вісь втрат росте вгору: 5.2 зверху, 1.5 знизу.
+// крива L(N) при поточному D. Вісь втрат росте вгору: 5.2 зверху, 1.2 знизу: під межею E є місце для її підпису.
 const W = 420, H = 170, PAD = 34
-const LMAX = 5.2, LMIN = 1.5
+const LMAX = 5.2, LMIN = 1.2
 function py(l: number) {
   const y = 8 + ((LMAX - l) / (LMAX - LMIN)) * (H - 30)
   return Math.max(8, Math.min(H - 22, y))
@@ -92,7 +92,7 @@ function human(n: number) {
       <circle :cx="dotX" :cy="dotY" r="5" fill="var(--uk-accent)" stroke="var(--vp-c-bg)" stroke-width="2" />
       <text :x="PAD - 4" y="14" font-size="9" text-anchor="end" fill="var(--vp-c-text-3)">5.2</text>
       <text :x="PAD - 4" :y="yFloor + 3" font-size="9" text-anchor="end" fill="var(--uk-warm)">1.69</text>
-      <text :x="W - 12" :y="yFloor - 5" font-size="8.5" text-anchor="end" fill="var(--uk-warm)">межа E, дані нескінченні</text>
+      <text :x="W - 12" :y="yFloor + 11" font-size="8.5" text-anchor="end" fill="var(--uk-warm)">межа E, дані нескінченні</text>
       <text :x="PAD" :y="H - 8" font-size="9" fill="var(--vp-c-text-3)">10⁷</text>
       <text :x="W - 10" :y="H - 8" font-size="9" text-anchor="end" fill="var(--vp-c-text-3)">10¹² параметрів</text>
     </svg>

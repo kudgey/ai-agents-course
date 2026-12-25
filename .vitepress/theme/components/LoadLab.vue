@@ -65,7 +65,7 @@ const ticksY = [0, 1, 2, 3, 4]
           <line v-for="t in ticksY" :key="'y' + t" :x1="L" :x2="Wd - R" :y1="y(t)" :y2="y(t)" />
         </g>
         <line class="ll__slo" :x1="L" :x2="Wd - R" :y1="y(1)" :y2="y(1)" />
-        <text class="ll__slot" :x="Wd - R - 4" :y="y(1) - 5" text-anchor="end">межа SLO, 1 с</text>
+        <text class="ll__slot" :x="L + 6" :y="y(1) - 5">межа SLO, 1 с</text>
         <line class="ll__sat" :x1="x(sat)" :x2="x(sat)" :y1="T" :y2="Hd - B" />
         <text class="ll__slot" :x="x(sat) - 4" :y="T + 10" text-anchor="end">стеля</text>
         <path v-if="stage === '3'" class="ll__ghost" :d="path(cache ? curves.base : curves.cached)" />
