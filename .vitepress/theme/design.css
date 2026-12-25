@@ -175,9 +175,6 @@ body .VPLocalSearchBox .search-keyboard-shortcuts { opacity: 1; color: var(--vp-
 .nd .vp-doc ol li::marker { color: var(--uk-accent); font-weight: 640; }
 
 /* зв'язок за змістом під вступом: «Спочатку прочитайте», «Продовження теми» (theme/related.ts) */
-.nd .vp-doc .rel { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 18px 0 0; font-size: .8824rem; line-height: 1.45; }
-.nd .vp-doc .rel span { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; } .nd .vp-doc .rel i { font-style: normal; color: var(--vp-c-text-2); }
-.nd .vp-doc .rel a { font-weight: 560; text-decoration: none; color: var(--uk-accent); } .nd .vp-doc .rel a:hover { text-decoration: underline; } .nd .vp-doc .rel a::after { content: " ›"; }
 
 /* ===== картки: замість рамки — біле тло, крупне скруглення, м'яка тінь ===== */
 .nd .lab, .nd .uk-figure__frame, .nd .vp-doc > div > table, .nd .vp-doc mjx-container[jax='SVG'][display='true'],

@@ -101,7 +101,7 @@ const LIT = [
   </div>
 
   <section v-for="b in BLOCKS" :key="b.code" class="uk-block">
-    <div class="uk-block__tag">БЛОК {{ b.code }}</div>
+    <div class="uk-block__tag">Блок {{ b.code }}</div>
     <h2>{{ b.name }}</h2>
     <p class="uk-block__lead">{{ b.lead }}</p>
     <div class="uk-tiles">
@@ -112,8 +112,13 @@ const LIT = [
     </div>
   </section>
 
+  <div class="uk-facts">
+    <div class="uk-fact"><b>18</b><span>лекцій</span></div>
+    <div class="uk-fact"><b>5</b><span>лабораторних</span></div>
+  </div>
+
   <section class="uk-sources">
-    <h2>Джерела</h2>
+    <h2>Джерела курсу</h2>
     <p class="uk-sources__lead">
       Пріоритет — готові схеми з першоджерел; власні намальовано лише там, де готового
       аналога немає. Під кожною зовнішньою ілюстрацією стоїть посилання на джерело.
@@ -145,44 +150,11 @@ const LIT = [
 </template>
 
 <style scoped>
-.uk-hero__author {
-  margin: 1.1rem 0 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
-}
-
-/* блоки курсу: заголовок розділу і картки лекцій зі значками */
-.uk-block { margin: 3.2rem 0 0; border: 0; padding: 0; background: none; border-radius: 0; transform: none !important; }
-.uk-block__tag { font-family: inherit; font-size: 14px; font-weight: 640; letter-spacing: 0; color: var(--uk-accent); }
-.uk-block h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; margin: 0.2rem 0 0.35rem; border: 0; padding: 0; }
-.uk-block__lead { font-size: 16px; line-height: 1.5; color: var(--vp-c-text-2); margin: 0 0 1.1rem; max-width: 72ch; }
-.uk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-.uk-tile {
-  display: flex; flex-direction: column; gap: 8px; min-height: 148px; padding: 20px 20px 22px;
-  border-radius: 24px; background: var(--uk-card); box-shadow: var(--nd-shadow);
-  color: var(--vp-c-text-1); text-decoration: none !important;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-.uk-tile:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 18px 44px rgba(20, 20, 60, 0.13); }
-.uk-tile__n { font-size: 14px; font-weight: 600; color: var(--tct); }
-.uk-tile__t { font-size: 16.5px; line-height: 1.3; font-weight: 640; letter-spacing: -0.01em; }
-
-.uk-sources { margin: 4rem 0 0; padding: 28px 32px 30px; border-radius: 26px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
-.uk-sources h2 { font-size: 24px; margin: 0 0 0.6rem; border: 0; padding: 0; letter-spacing: -0.015em; }
+/* таблиця й список джерел; решта вигляду головної — theme/common.css */
 .uk-sources h3 { font-size: 16px; margin: 1.8rem 0 0.6rem; }
-.uk-sources__lead { font-size: 15px; line-height: 1.6; color: var(--vp-c-text-2); max-width: 72ch; margin: 0; }
 .uk-sources__table { font-size: 14.5px; margin: 0; box-shadow: none !important; border-radius: 0 !important; }
 .uk-sources__table td:last-child { color: var(--vp-c-text-2); }
-.uk-sources__note { font-size: 15px; color: var(--vp-c-text-2); margin: 1.2rem 0 0; }
-.uk-sources__lit { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.uk-sources__lit { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .uk-sources__lit li { font-size: 15px; line-height: 1.5; }
 .uk-sources__meta { color: var(--vp-c-text-3); font-size: 13.5px; margin-left: 0.45rem; }
-
-@media (max-width: 640px) {
-  .uk-tiles { grid-template-columns: 1fr; gap: 10px; }
-  .uk-tile { min-height: 0; gap: 4px; padding: 16px 18px; border-radius: 20px; }
-  .uk-block h2 { font-size: 24px; }
-  .uk-sources { padding: 20px 16px 22px; border-radius: 22px; }
-}
 </style>

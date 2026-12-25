@@ -45,7 +45,7 @@ export default defineConfig({
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
     // Картки внизу ведуть лише між лекціями: перед першою лекцією й перед лабораторними «попередньої лекції» немає.
     if (page.relativePath === 'lectures/01.md') page.frontmatter.prev = false
-    if (page.relativePath === 'labs.md') Object.assign(page.frontmatter, { prev: false, next: { text: 'Перейти до лекції 01 · Велика мовна модель: архітектура Transformer і поведінка в системі', link: '/lectures/01' } })
+    if (page.relativePath === 'labs.md') page.frontmatter.prev = page.frontmatter.next = false
   },
   markdown: {
     math: true,
@@ -68,6 +68,8 @@ export default defineConfig({
     }
   },
   head: [
+    // Згорнуті бічні меню (PanelToggle.vue): клас ставимо до першого малювання сторінки.
+    ['script', {}, `try{for(const c of ['uk-noleft','uk-noright'])localStorage.getItem(c)&&document.documentElement.classList.add(c)}catch{}`],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#f5f5f7' }],
     ['meta', { property: 'og:title', content: 'Прикладні AI-агенти та LLM-орієнтовані системи' }],
@@ -76,7 +78,7 @@ export default defineConfig({
     slides,
     outline: { level: [2, 3], label: 'На цій сторінці' },
     nav: [
-      { text: 'Лекції', link: '/lectures/01' },
+      { text: 'Лекції', link: '/lectures/01', activeMatch: '^/lectures/' },
       { text: 'Лабораторні', link: '/labs' }
     ],
     sidebar: [

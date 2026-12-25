@@ -201,7 +201,3 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 }
 
 /* кнопка на сторінці лекції */
-.nd .uk-pres-btn { display: inline-flex; align-items: center; margin-bottom: 22px; min-height: 44px; padding: 0 20px; border-radius: 99px; font-size: 15px; font-weight: 620; line-height: 1.2; color: #fff; text-decoration: none;
-  background: color-mix(in srgb, var(--tc) 78%, #000) linear-gradient(120deg, color-mix(in srgb, var(--tc) 78%, #000), color-mix(in srgb, var(--tc2) 78%, #000)); box-shadow: 0 10px 26px color-mix(in srgb, var(--tc) 30%, transparent); }
-.nd .uk-pres-btn:hover { filter: brightness(1.07); } .nd .uk-pres-btn:focus-visible { outline: 3px solid var(--tct); outline-offset: 3px; }
-@media print { .nd .uk-pres-btn { display: none; } }

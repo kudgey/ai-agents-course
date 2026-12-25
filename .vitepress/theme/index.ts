@@ -4,10 +4,12 @@ import { defineComponent, h, nextTick, onMounted, watch } from 'vue'
 import './style.css'
 import './look.css'
 import './design.css'
+import './common.css'      // спільний вигляд чотирьох курсів, останнім
 
 import Figure from './components/Figure.vue'
 import Related from './components/Related.vue'
 import PresButton from './components/PresButton.vue'
+import PanelToggle from './components/PanelToggle.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
 import.meta.glob('./deck/w-*.css', { eager: true })          // розкладка віджетів окремих лекцій на екрані презентації
@@ -85,6 +87,8 @@ export default {
       onMounted(() => { sync(); watch(() => route.path, sync, { flush: 'post' }) })
       return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
         'layout-top': () => ['aura', 'glow'].map(c => h('div', { class: c, 'aria-hidden': 'true' })),
+        'nav-bar-content-before': () => h(PanelToggle, { side: 'left' }),
+        'nav-bar-content-after': () => h(PanelToggle, { side: 'right' }),
         'doc-before': () => h(PresButton),
       })
     },
