@@ -1,0 +1,207 @@
+/* Повноекранна презентація лекції: сцена 1280 × 720. Рушій — з курсу «Медичні зображення».
+   Вигляд — мова нового сайту: кольорова пляма лекції вгорі, білі картки без рамок із крупним скругленням і м'якою тінню.
+   Роль блока показує м'яка заливка; кольорових країв, рамок і декоративних значків немає.
+   Корінь має клас nd, тому віджети виглядають так само, як у лекції.
+   Правила екрана — від .dk .dk-body.vp-doc: інакше їх перебивають правила сторінки .nd .vp-doc … */
+html.dk-on { overflow: hidden; font-size: 16px; }
+.dk.nd { --d-ink: var(--vp-c-text-1); --d-ink2: var(--vp-c-text-2); --d-card: var(--uk-card); --d-line: var(--vp-c-divider); --d-wire: #b9b9c4;
+  --d-shadow: 0 1px 1px rgba(0, 0, 0, .025), 0 12px 36px rgba(20, 20, 60, .075); --d-a: 30%; --d-b: 25%;
+  position: fixed; inset: 0; z-index: 100; overflow: hidden; color: var(--d-ink); font-family: var(--nd-font); -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(46% 58% at 12% -6%, color-mix(in srgb, var(--tc) var(--d-a), transparent), transparent 74%),
+    radial-gradient(48% 56% at 86% -8%, color-mix(in srgb, var(--tc2) var(--d-b), transparent), transparent 74%), var(--vp-c-bg); }
+.dark .dk.nd { --d-wire: #5b5b66; --d-shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 14px 40px rgba(0, 0, 0, .4); --d-a: 26%; --d-b: 22%; }
+.dk.nd:has(.dk-cell.cur .k-title):not(.over) { background:
+    radial-gradient(56% 74% at 8% -10%, color-mix(in srgb, var(--tc) 48%, transparent), transparent 76%),
+    radial-gradient(58% 80% at 100% 0%, color-mix(in srgb, var(--tc2) 46%, transparent), transparent 76%),
+    radial-gradient(52% 60% at 92% 112%, color-mix(in srgb, var(--tc) 34%, transparent), transparent 76%), var(--vp-c-bg); }
+.dk.idle { cursor: none; }
+.dk-stage, .dk-stage > div, .dk-stage > div > div { height: 100%; }
+.dk-cell { position: absolute; inset: 0; display: none; } .dk-cell.cur { display: block; }
+.dk-slide { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; margin: -360px 0 0 -640px; padding: 30px 48px 34px;
+  transform: scale(var(--sc)); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); animation: dk-in .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes dk-in { from { opacity: 0; } }
+.dk-slide > header { margin-bottom: 16px; }
+.dk-slide > header p { margin: 0 0 4px; font-size: 16px; line-height: 20px; min-height: 20px; font-weight: 640; color: var(--tct); }
+.dk-slide > header h2 { margin: 0; font-size: var(--h, 40px); line-height: 1.1; font-weight: 730; letter-spacing: -.03em; text-wrap: balance; }
+.dk-slide > header h2 code { font-size: .84em; font-weight: 620; letter-spacing: -.02em; padding: .02em .26em; border-radius: 11px; background: color-mix(in srgb, var(--d-ink) 7%, transparent); }
+.dk-slide > footer { position: absolute; right: 18px; bottom: 11px; text-align: right; font: 600 14px/1.2 var(--nd-font); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--d-ink2); } .dk-slide > footer span { opacity: .75; }
+
+/* ролі: --c — колір тексту й ліній, --g1 → --g2 — градієнт заливки */
+.dk .role-acc { --c: var(--tct); --g1: var(--tc); --g2: var(--tc2); }
+.dk .role-blue { --c: #1c66c4; --g1: #2f8ff2; --g2: #2a63d8; } .dk .role-ok { --c: #1d7350; --g1: #2fb27a; --g2: #12876f; }
+.dk .role-warm { --c: #a84a18; --g1: #f59a3c; --g2: #e2603a; } .dk .role-mute { --c: #62626b; --g1: #9b9ba8; --g2: #74747f; }
+.dark .dk .role-blue { --c: #82b8f8; } .dark .dk .role-ok { --c: #7fd0a9; } .dark .dk .role-warm { --c: #f0ab7c; } .dark .dk .role-mute { --c: #b0b0b8; }
+.dk .role-acc, .dk .role-blue, .dk .role-ok, .dk .role-warm, .dk .role-mute {
+  --tint: linear-gradient(135deg, color-mix(in srgb, var(--g1) 17%, var(--d-card)), color-mix(in srgb, var(--g2) 8%, var(--d-card))); }
+.dk .role-mute { --tint: linear-gradient(135deg, color-mix(in srgb, var(--g1) 21%, var(--d-card)), color-mix(in srgb, var(--g2) 11%, var(--d-card))); }
+.dk .chip { display: inline-block; padding: .12em .62em; border-radius: 99px; font-weight: 620; color: var(--c); background: color-mix(in srgb, var(--g1) 16%, var(--d-card)); white-space: nowrap; }
+
+/* текст */
+.dk .dk-body.vp-doc { min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; font-size: 26px; line-height: 1.42; letter-spacing: -.006em; }
+.dk .dk-body.vp-doc p, .dk .dk-body.vp-doc li { margin: 0; font-size: inherit; line-height: inherit; max-width: none; }
+.dk .dk-body.vp-doc ul, .dk .dk-body.vp-doc ol { margin: 0; padding-left: 1.1em; display: grid; gap: 12px; } .dk .dk-body.vp-doc ul li::marker { color: var(--tct); }
+.dk .dk-body.vp-doc strong { font-weight: 680; }
+.dk .dk-body.vp-doc :not(pre) > code { font-size: .86em; padding: .1em .36em; border-radius: .38em; overflow-wrap: anywhere; } .dk .dk-body.vp-doc td code { white-space: nowrap; }
+.dk .dk-body.vp-doc blockquote { margin: 0; padding: 28px 34px; border: 0; border-radius: 28px; box-shadow: none; font-size: 29px; line-height: 1.36; letter-spacing: -.012em; font-weight: 560;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 17%, var(--d-card)), color-mix(in srgb, var(--tc2) 8%, var(--d-card))); }
+.dk .dk-body.vp-doc blockquote p { color: var(--d-ink); }
+.dk .dk-note, .dk .dk-body.vp-doc .dk-note p { font-size: 20px; line-height: 1.4; color: var(--d-ink2); }
+.dk .dk-cols { display: grid; gap: 44px; align-items: center; } .dk .dk-cols > div { display: grid; gap: 20px; min-width: 0; }
+.dk .dk-later { color: var(--d-ink2); text-align: center; font-size: 40px; }
+.dk .k-text .dk-body.vp-doc { font-size: 28px; gap: 24px; padding-bottom: 22px; } .dk .k-table .dk-body.vp-doc { padding-bottom: 22px; }
+.dk .dk-body.vp-doc mjx-container[jax='SVG'][display='true'] { margin: 0 !important; padding: 14px 18px; overflow: visible; font-size: 1.2em; background: none; box-shadow: none; }
+
+/* титул */
+.dk .k-title { grid-template-rows: minmax(0, 1fr); }
+.dk .k-title .dk-body.vp-doc { gap: 24px; } .dk .k-title .dk-body.vp-doc h1 { margin: 0; max-width: 1120px; font-size: 80px; line-height: 1.03; font-weight: 760; letter-spacing: -.038em; text-wrap: balance; }
+.dk .k-title .dk-body.vp-doc p { font-size: 30px; line-height: 1.4; color: var(--d-ink2); max-width: 900px; text-wrap: pretty; }
+.dk .k-title .dk-body.vp-doc .dk-kick { font-size: 26px; font-weight: 680; color: var(--tct); }
+
+/* рисунок лекції: біле тло, під ним пояснення і джерело */
+.dk .k-fig .dk-body.vp-doc { align-items: center; gap: 14px; }
+.dk .dk-pic { width: var(--w); flex: none; padding: 12px; border-radius: 26px; background: #fff; box-shadow: var(--d-shadow); }
+.dark .dk .dk-pic { background: #f5f5f7; }
+.dk .dk-crop { position: relative; overflow: hidden; border-radius: 14px; } .dk .dk-body.vp-doc .dk-crop img { position: absolute; max-width: none; margin: 0; }
+.dk .k-fig .dk-say { max-width: 1120px; display: grid; gap: 6px; text-align: center; } .dk .k-fig .dk-body.vp-doc .dk-say p { font-size: 23px; line-height: 1.38; text-wrap: balance; }
+.dk .k-fig .dk-body.vp-doc .dk-src p, .dk .dk-body.vp-doc .dk-src p { font-size: 16px; line-height: 1.35; color: var(--d-ink2); }
+.dk .k-fig.side .dk-body.vp-doc { flex-direction: row; justify-content: center; gap: 30px; } .dk .k-fig.side .dk-say { width: 330px; flex: none; text-align: left; gap: 18px; } .dk .k-fig.side .dk-body.vp-doc .dk-say p { text-wrap: pretty; } .dk .k-fig.side .dk-body.vp-doc .dk-say > div:first-child p { font-size: 24px; }
+
+/* плитки: м'яка заливка кольором ролі */
+.dk .dk-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; }
+.dk .dk-tile { display: flex; flex-direction: column; gap: 8px; padding: 24px 24px 26px; border: 0; border-radius: 28px; background: var(--tint); font-size: 22px; line-height: 1.36; }
+.dk .dk-tile .big { font-size: 64px; line-height: 1.02; font-weight: 740; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--c); }
+.dk .dk-tile .head { font-size: 25px; line-height: 1.2; font-weight: 690; letter-spacing: -.016em; overflow-wrap: anywhere; } .dk .dk-body.vp-doc .dk-tile p { color: var(--d-ink2); } .dk .dk-body.vp-doc .dk-tile .head p { color: var(--d-ink); }
+
+.dk .dk-tiles:has(> :nth-child(2):last-child) > .dk-tile { padding: 32px 34px 34px; gap: 12px; font-size: 26px; } .dk .dk-tiles:has(> :nth-child(2):last-child) .head { font-size: 31px; }
+
+/* головна думка: одна суцільна заливка на екран */
+.dk .dk-tile.idea { --on: rgba(255, 255, 255, .9); color: #fff; background: linear-gradient(140deg, color-mix(in srgb, var(--tc) 78%, #000), color-mix(in srgb, var(--tc2) 78%, #000)); box-shadow: 0 18px 44px color-mix(in srgb, var(--tc) 30%, transparent); }
+.dk .dk-tile.idea .big, .dk .dk-body.vp-doc .dk-tile.idea .head p { color: #fff; } .dk .dk-body.vp-doc .dk-tile.idea p, .dk .dk-body.vp-doc .dk-tile.idea a { color: var(--on); }
+.dk .dk-body.vp-doc .dk-tile.idea code { color: #fff; background: rgba(255, 255, 255, .17); }
+
+/* дуже велике число просто на тлі */
+.dk .dk-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 44px; align-items: start; }
+.dk .dk-stats .num { width: fit-content; padding-right: .06em; font-size: 124px; line-height: 1.02; font-weight: 760; letter-spacing: -.055em; white-space: nowrap; color: transparent; background: linear-gradient(120deg, color-mix(in srgb, var(--g1) 90%, var(--d-ink)), color-mix(in srgb, var(--g2) 90%, var(--d-ink))); -webkit-background-clip: text; background-clip: text; }
+.dk .dk-stats .cap { margin-top: 6px; font-size: 25px; line-height: 1.34; } .dk .dk-stats .num:has(+ .cap) { margin: 0; }
+.dk .dk-bars ~ .dk-stats .num, .dk table ~ .dk-stats .num { font-size: 84px; } .dk .dk-bars ~ .dk-stats .cap, .dk table ~ .dk-stats .cap { font-size: 22px; }
+
+/* таблиця */
+.dk .dk-body.vp-doc table { display: table; width: 100%; margin: 0; font-size: 23px; line-height: 1.32; border: 0; border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: 28px; background: var(--d-card); box-shadow: var(--d-shadow); }
+.dk .dk-body.vp-doc table tr, .dk .dk-body.vp-doc table tr:nth-child(2n), .dk .dk-body.vp-doc table tbody tr:hover { background: none; border: 0; }
+.dk .dk-body.vp-doc table th { padding: 18px 26px 10px; border: 0; background: none; text-align: left; font-size: 18px; font-weight: 640; color: var(--tct); }
+.dk .dk-body.vp-doc table td { font-size: inherit; line-height: inherit; padding: 12px 26px; border: 0; border-top: 1px solid var(--d-line); vertical-align: middle; } .dk .dk-body.vp-doc table tbody tr:first-child td { border-top: 0; } .dk .dk-body.vp-doc table tr:last-child td { padding-bottom: 18px; } .dk .dk-body.vp-doc table td:first-child { font-weight: 660; }
+.dk .dk-body.vp-doc .dk-small table { font-size: 20px; } .dk .dk-body.vp-doc .dk-small table td { padding: 9px 22px; } .dk .dk-body.vp-doc .dk-small table tr:last-child td { padding-bottom: 15px; } .dk .dk-body.vp-doc .dk-small table th { padding: 15px 22px 8px; font-size: 17px; }
+.dk .dk-small { display: grid; gap: 16px; } .dk .dk-body.vp-doc .dk-small ul, .dk .dk-body.vp-doc .dk-small ol { font-size: 21px; gap: 10px; }
+
+/* код і вивід */
+.dk .dk-body.vp-doc div[class*='language-'] { margin: 0; border: 0; border-radius: 28px; background: var(--d-card); box-shadow: var(--d-shadow); }
+.dk .dk-body.vp-doc div[class*='language-'] pre { padding: 20px 0; margin: 0; overflow: visible; }
+.dk .dk-body.vp-doc div[class*='language-'] code { padding: 0 30px; font-size: 18px; line-height: 1.52; width: auto; }
+.dk .dk-body.vp-doc div[class*='language-'] .lang, .dk .dk-body.vp-doc div[class*='language-'] button.copy, .dk .dk-body.vp-doc .line-numbers-wrapper { display: none; }
+.dk .dk-outp { margin: 0; padding: 17px 30px; border-radius: 24px; background: linear-gradient(135deg, color-mix(in srgb, #2fb27a 15%, var(--d-card)), color-mix(in srgb, #12876f 7%, var(--d-card))); color: var(--d-ink); font: 500 18px/1.52 var(--vp-font-family-mono); white-space: pre-wrap; }
+.dk .k-code .dk-body.vp-doc, .dk .k-snippet .dk-body.vp-doc { font-size: 24px; gap: 18px; }
+.dk .dense .dk-body.vp-doc { gap: 12px; } .dk .dense .dk-body.vp-doc div[class*='language-'] pre { padding: 13px 0; } .dk .dense .dk-body.vp-doc div[class*='language-'] code { font-size: 15.5px; line-height: 1.42; } .dk .dense .dk-outp { padding: 12px 30px; font-size: 16px; line-height: 1.42; }
+
+/* означення */
+.dk .dk-terms { padding: 8px 34px; border-radius: 28px; background: var(--d-card); box-shadow: var(--d-shadow); }
+.dk .dk-terms > div { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 34px; align-items: center; padding: 17px 0; border-top: 1px solid var(--d-line); font-size: 25px; line-height: 1.36; } .dk .dk-terms > div:first-child { border: 0; }
+.dk .dk-terms .t { font-size: 28px; line-height: 1.18; letter-spacing: -.018em; color: var(--tct); } .dk .dk-body.vp-doc .dk-terms .t strong { font-weight: 710; } .dk .dk-terms .t small { display: block; margin-top: 4px; font-size: 18px; font-weight: 450; letter-spacing: 0; color: var(--d-ink2); }
+
+/* формула з розшифровкою */
+.dk .dk-formula { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.dk .dk-formula.wide { grid-template-columns: minmax(0, 1fr); gap: 20px; } .dk .dk-formula.wide .w { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
+.dk .dk-formula .f { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; padding: 30px 18px; border-radius: 28px; background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 17%, var(--d-card)), color-mix(in srgb, var(--tc2) 8%, var(--d-card))); }
+.dk .dk-formula .w > div { display: grid; grid-template-columns: minmax(84px, auto) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--d-line); font-size: 24px; line-height: 1.34; } .dk .dk-formula .w > div:first-child, .dk .dk-formula.wide .w > div:nth-child(2) { border: 0; } .dk .dk-formula .s, .dk .dk-formula .m { display: block; } .dk .dk-formula .s { color: var(--tct); }
+
+/* класифікація */
+.dk .dk-map { display: grid; justify-items: center; } .dk .dk-map .root { padding: 13px 32px; border-radius: 99px; background: var(--d-card); box-shadow: var(--d-shadow); font-size: 26px; font-weight: 690; letter-spacing: -.014em; text-align: center; }
+.dk .dk-map .row { position: relative; width: 100%; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 18px; padding-top: 44px; }
+.dk .dk-map .row::before { content: ""; position: absolute; top: 14px; height: 24px; left: calc((100% - (var(--n) - 1) * 18px) / var(--n) / 2); right: calc((100% - (var(--n) - 1) * 18px) / var(--n) / 2); border: solid var(--d-wire); border-width: 2px 2px 0; border-radius: 18px 18px 0 0; } .dk .dk-map .row::after { content: ""; position: absolute; top: 4px; left: calc(50% - 1px); width: 2px; height: 11px; background: var(--d-wire); }
+.dk .dk-map .row > div { position: relative; padding: 24px 26px 26px; border-radius: 28px; background: var(--tint); font-size: 23px; line-height: 1.36; }
+.dk .dk-map .h, .dk .dk-flow .h { font-size: 25px; line-height: 1.2; font-weight: 690; letter-spacing: -.016em; margin-bottom: 10px; } .dk .dk-body.vp-doc .dk-map ul { gap: 9px; } .dk .dk-body.vp-doc .dk-map ul li::marker { color: var(--c); }
+
+/* блок-схема */
+.dk .dk-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 34px; } .dk .dk-flow > div { position: relative; padding: 22px 20px 24px; border-radius: 26px; background: var(--tint); font-size: 21px; line-height: 1.36; } .dk .dk-flow .no { margin-bottom: 8px; font-size: 38px; line-height: 1.1; font-weight: 740; letter-spacing: -.04em; color: var(--c); } .dk .dk-body.vp-doc .dk-flow .d p { color: var(--d-ink2); }
+.dk .dk-flow > div + div::before { content: ""; position: absolute; left: -24px; top: calc(50% - 7px); width: 11px; height: 11px; border: solid var(--d-wire); border-width: 3px 3px 0 0; border-radius: 2px; transform: rotate(45deg); }
+
+/* план і висновки: картки з номерами, останній ряд розтягується на всю ширину */
+.dk .dk-body.vp-doc .dk-plan ol { list-style: none; padding: 0; counter-reset: p; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.dk .dk-body.vp-doc .dk-plan li { counter-increment: p; grid-column: span 4; min-height: 160px; padding: 20px 24px 22px; border-radius: 28px; background: var(--d-card); box-shadow: var(--d-shadow); font-size: 23px; line-height: 1.34; color: var(--d-ink2); } .dk .dk-body.vp-doc .dk-plan li strong { color: var(--d-ink); font-weight: 690; }
+.dk .dk-body.vp-doc .dk-plan li::before { content: counter(p); display: block; margin-bottom: 8px; font: 740 42px/1.1 var(--nd-font); letter-spacing: -.04em; color: var(--tct); }
+.dk .dk-body.vp-doc .dk-plan.n4 li, .dk .dk-body.vp-doc .dk-plan.n5 li:nth-child(n+4) { grid-column: span 6; }
+.dk .dk-body.vp-doc .dk-plan:is(.n7, .n8) li { grid-column: span 3; font-size: 21px; padding: 20px; } .dk .dk-body.vp-doc .dk-plan.n7 li:nth-child(n+5) { grid-column: span 4; } .dk .dk-body.vp-doc .dk-plan.n9 li { min-height: 0; font-size: 21px; padding: 16px 20px; }
+
+/* обмін повідомленнями: учасники — стовпці, стрілка — повідомлення, згори вниз */
+.dk .dk-seq { position: relative; display: grid; gap: var(--g, 12px); }
+.dk .dk-seq .heads, .dk .dk-seq .r { display: grid; grid-template-columns: repeat(calc(var(--n) * 2), minmax(0, 1fr)); }
+.dk .dk-seq .heads > div { grid-column: span 2; justify-self: center; position: relative; z-index: 1; padding: 10px 28px; border-radius: 99px; font-size: 23px; line-height: 1.25; font-weight: 680; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .15); background: linear-gradient(135deg, color-mix(in srgb, var(--g1) 86%, #000), color-mix(in srgb, var(--g2) 86%, #000)); box-shadow: 0 10px 24px color-mix(in srgb, var(--g1) 28%, transparent); }
+.dk .dk-seq .life { position: absolute; top: 30px; bottom: 0; width: 2px; border-radius: 2px; background: linear-gradient(var(--d-wire) 70%, transparent); opacity: .7; }
+.dk .dk-seq .r { position: relative; }
+.dk .dk-seq .a { position: relative; margin: 0 4px; padding: 0 18px 8px; text-align: center; font-size: 21px; line-height: 1.3; border-bottom: 2.5px solid var(--g1); } .dk .dk-seq .a.dash { border-bottom-style: dashed; }
+.dk .dk-seq .a::after { content: ""; position: absolute; bottom: -9px; border: 8px solid transparent; } .dk .dk-seq .a.fwd::after { right: -2px; border-left: 13px solid var(--g1); border-right: 0; } .dk .dk-seq .a.back::after { left: -2px; border-right: 13px solid var(--g1); border-left: 0; }
+.dk .dk-seq .a.lost::after { content: "✕"; border: 0; bottom: -17px; font: 700 26px/1 var(--nd-font); color: var(--c); background: none; } .dk .dk-seq .a.lost.back::after { left: 7%; } .dk .dk-seq .a.lost.fwd::after { right: 7%; }
+.dk .dk-seq .self { justify-self: center; position: relative; z-index: 1; padding: 10px 20px; border-radius: 18px; background: var(--tint); box-shadow: 0 0 0 5px var(--vp-c-bg); font-size: 21px; line-height: 1.3; }
+.dk .dk-seq .no { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 9px; border-radius: 9px; font: 700 15px/1 var(--nd-font); color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--g1) 80%, #000), color-mix(in srgb, var(--g2) 80%, #000)); vertical-align: 1px; }
+.dk .dk-seq .x p, .dk .dk-body.vp-doc .dk-seq .x p { display: inline; }
+
+/* стовпчики: кожна група — картка */
+.dk .dk-bars { display: grid; gap: 18px; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); align-items: stretch; }
+.dk .dk-bars > div { padding: 20px 26px 18px; border-radius: 28px; background: var(--d-card); box-shadow: var(--d-shadow); }
+.dk .dk-bars .g { font-size: 23px; line-height: 1.25; font-weight: 690; letter-spacing: -.014em; margin-bottom: 10px; }
+.dk .dk-bars .b { display: grid; grid-template-columns: var(--lw, 300px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 6px 0; font-size: 21px; line-height: 1.25; }
+.dk .dk-bars .tr { display: flex; align-items: center; gap: 12px; } .dk .dk-bars .tr i { display: block; flex: none; height: 28px; min-width: 3px; border-radius: 9px; background: linear-gradient(100deg, var(--g1), var(--g2)); } .dk .dk-bars .tr b { font-weight: 690; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* віджети: ті самі, що в лекції; назву й підзаголовок замінює заголовок екрана */
+.dk .k-widget .dk-body.vp-doc { justify-content: flex-start; overflow-y: auto; scrollbar-width: thin; gap: 0; margin: 0 -40px -26px; padding: 0 40px 26px; } .dk .k-widget .dk-zoom { zoom: var(--z, 1.2); margin: auto 0; }
+.dk .k-widget .dk-zoom .lab, .dk .k-widget .dk-zoom .tl, .dk .k-widget .dk-zoom .sl { margin: 0; border: 0; border-radius: 26px; box-shadow: var(--d-shadow); padding: 18px 22px; line-height: 1.5; font-size: 16px; }
+.dk .k-widget .lab__title, .dk .k-widget .lab__sub, .dk .k-widget .lab__note { display: none; } .dk .k-widget .lab__head { margin: 0; }
+.dk .k-widget .dk-body.vp-doc .lab p, .dk .k-widget .dk-body.vp-doc .lab li { font-size: inherit; }
+
+/* розкладка окремих віджетів під широкий екран: довге прокручується всередині, список — у два стовпці */
+.dk .k-widget .lab .ts__code { max-height: 15.5rem; }
+.dk .k-widget .dk-body.vp-doc .lab .ra__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 8px 0; } .dk .k-widget .lab .ra__row { grid-template-columns: 6.9rem minmax(0, 1fr) 2rem; padding: 1px 0; } .dk .k-widget .lab .ra__list li { padding: 4px 9px; } .dk .k-widget .lab .ra__ctx { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; margin: 0; font-size: 13.5px; } .dk .k-widget .lab .ra__ctx span { flex: none; } .dk .k-widget .lab .ra__ctx i { margin: 0; flex: 0 1 auto; } .dk .k-widget .lab:has(.ra__list) :is(.lab__ctl, .lab__ctl *, .lab__pill) { font-size: 13.5px; } .dk .k-widget .dk-body.vp-doc .lab .ra__row code { font-size: 13px; } .dk .k-widget .lab:has(.ra__list) .lab__stat span { font-size: 13px; white-space: nowrap; } .dk .k-widget .lab:has(.ra__list) .lab__stats { grid-template-columns: 1.15fr .75fr 1.2fr; }
+.dk .k-widget .lab .ra__row, .dk .k-widget .lab .ra__row em { font-size: 13.2px; }
+.dk .k-widget .lab:has(.ra__list) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 28px; align-items: center; } .dk .k-widget .lab:has(.ra__list) > :is(.lab__head, .ra__list, .lab__stats) { grid-column: 1 / -1; }
+.dk .k-widget .lab:has(.ra__list) :is(.lab__pills, .lab__ctl, .lab__stats) { margin: 0; } .dk .k-widget .lab:has(.ra__list) .lab__stat { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 7px 10px; }
+
+/* керування: «скло», як на сайті */
+.dk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; } .dk-bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: linear-gradient(100deg, var(--tc), var(--tc2)); transition: width .25s; }
+.dk-nav { position: absolute; left: 16px; bottom: 12px; display: flex; gap: 6px; transition: opacity .3s; z-index: 5; }
+.dk.idle:not(.over) .dk-nav { opacity: 0; pointer-events: none; } .dk-nav:focus-within { opacity: 1 !important; }
+.dk-nav button, .dk-parts button { height: 32px; padding: 0 14px; border: 1px solid var(--nd-glass-line); border-radius: 99px; background: var(--nd-glass); box-shadow: var(--nd-glass-sh); color: var(--d-ink); font: 560 13.5px var(--nd-font); cursor: pointer; -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px); }
+.dk-nav button:nth-child(-n+2) { font-size: 20px; line-height: 1; } .dk-nav button:hover, .dk-parts button:hover { color: var(--tct); }
+.dk button:focus-visible { outline: 3px solid var(--tct); outline-offset: 2px; }
+.dk-black { position: absolute; inset: 0; background: #000; z-index: 20; }
+
+/* огляд */
+.dk.over { overflow-y: auto; cursor: auto; } .dk.over .dk-stage, .dk.over .dk-stage > div, .dk.over .dk-stage > div > div { height: auto; }
+.dk.over .dk-stage > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 18px; padding: 70px 24px 80px; justify-items: center; }
+.dk.over .dk-cell { position: relative; inset: auto; display: block; width: 256px; height: 144px; border-radius: 16px; overflow: hidden; box-shadow: var(--nd-shadow), 0 0 0 1px var(--vp-c-divider); background: radial-gradient(60% 70% at 12% -6%, color-mix(in srgb, var(--tc) 24%, transparent), transparent 74%), radial-gradient(60% 70% at 86% -8%, color-mix(in srgb, var(--tc2) 20%, transparent), transparent 74%), var(--vp-c-bg); cursor: pointer; } .dk.over .dk-cell * { pointer-events: none; }
+.dk.over .dk-cell.cur { outline: 3px solid var(--tct); outline-offset: 2px; } .dk.over .dk-slide { left: 0; top: 0; margin: 0; transform-origin: 0 0; transform: scale(.2); animation: none; } .dk.over .dk-slide > footer { right: 44px; font-size: 40px; color: var(--d-ink); } .dk.over .dk-slide > footer span { display: inline; }
+.dk.over .dk-nav { position: fixed; } .dk-parts { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: color-mix(in srgb, var(--vp-c-bg) 92%, transparent); z-index: 6; }
+
+/* телефон: кнопки під палець, огляд у кілька стовпців */
+.dk-turn { display: none; }
+@media (max-width: 600px), (max-height: 500px) {
+  .dk-nav { left: 12px; max-width: calc(100% - 24px); bottom: 12px; flex-wrap: wrap; gap: 8px; } .dk-nav button { height: 42px; min-width: 42px; white-space: nowrap; }
+  .dk-parts { flex-wrap: nowrap; overflow-x: auto; padding: 10px 12px; } .dk-parts button { height: 38px; flex: none; }
+  .dk.over .dk-stage > div > div { grid-template-columns: repeat(auto-fill, 166px); justify-content: center; gap: 12px; padding: 70px 12px 130px; }
+  .dk.over .dk-cell { width: 166px; height: 94px; } .dk.over .dk-slide { transform: scale(.13); }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .dk.idle:not(.over) .dk-nav { opacity: 1; pointer-events: auto; }
+  .dk-turn { display: block; position: absolute; left: 24px; right: 24px; top: calc(50% + 360px * var(--sc) + 22px); margin: 0; font-size: 15px; line-height: 1.45; text-align: center; color: var(--d-ink2); }
+}
+@media (prefers-reduced-motion: reduce) { .dk-slide { animation: none; } .dk * { transition: none !important; } }
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html.dk-on { overflow: visible; } .dk-stage, .dk-stage > div, .dk-stage > div > div { height: auto; } .dk.nd { position: static; overflow: visible; background: none; } .dk-nav, .dk-bar, .dk-parts, .dk-black, .dk-turn { display: none !important; }
+  .dk-cell { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; overflow: hidden; } .dk-slide { transform: none; left: 0; top: 0; margin: 0; animation: none; }
+}
+
+/* кнопка на сторінці лекції */
+.nd .uk-pres-btn { display: inline-flex; align-items: center; margin-bottom: 22px; min-height: 44px; padding: 0 20px; border-radius: 99px; font-size: 15px; font-weight: 620; line-height: 1.2; color: #fff; text-decoration: none;
+  background: color-mix(in srgb, var(--tc) 78%, #000) linear-gradient(120deg, color-mix(in srgb, var(--tc) 78%, #000), color-mix(in srgb, var(--tc2) 78%, #000)); box-shadow: 0 10px 26px color-mix(in srgb, var(--tc) 30%, transparent); }
+.nd .uk-pres-btn:hover { filter: brightness(1.07); } .nd .uk-pres-btn:focus-visible { outline: 3px solid var(--tct); outline-offset: 3px; }
+@media print { .nd .uk-pres-btn { display: none; } }

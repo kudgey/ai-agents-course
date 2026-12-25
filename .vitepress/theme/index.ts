@@ -4,10 +4,12 @@ import { defineComponent, h } from 'vue'
 import './style.css'
 import './look.css'
 import './design.css'
-import { icon, lookKey } from '../look'
 
 import Figure from './components/Figure.vue'
-import PresToggle from './components/PresToggle.vue'
+import PresButton from './components/PresButton.vue'
+import Deck from './deck/Deck.vue'
+import Slide from './deck/Slide.vue'
+import.meta.glob('./deck/w-*.css', { eager: true })          // розкладка віджетів окремих лекцій на екрані презентації
 import TokenizerLab from './components/TokenizerLab.vue'
 import SamplingLab from './components/SamplingLab.vue'
 import CosineLab from './components/CosineLab.vue'
@@ -63,17 +65,18 @@ export default {
   extends: DefaultTheme,
   Layout: defineComponent({
     setup() {
-      // Новий вигляд: кольорова пляма вгорі сторінки (aura) і великий значок лекції над заголовком.
-      const { page } = useData()
-      return () => h(DefaultTheme.Layout, null, {
+      // Новий вигляд: кольорова пляма вгорі сторінки (aura); над заголовком лекції — кнопка презентації.
+      // Повноекранна презентація — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
+      const { frontmatter } = useData()
+      return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
         'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
-        'doc-before': () => h('div', { class: 'nd-head', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }),
-        'layout-bottom': () => h(PresToggle),
+        'doc-before': () => h(PresButton),
       })
     },
   }),
   enhanceApp({ app }) {
     app.component('Figure', Figure)
+    app.component('Slide', Slide)
     app.component('TraceLab', TraceLab)
     app.component('TokenizerLab', TokenizerLab)
     app.component('SamplingLab', SamplingLab)

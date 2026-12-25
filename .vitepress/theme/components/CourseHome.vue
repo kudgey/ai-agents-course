@@ -1,7 +1,6 @@
 <script setup lang="ts">
 /** Головна: карта курсу за блоками. */
 import { withBase } from 'vitepress'
-import { icon } from '../../look'
 
 const BLOCKS = [
   {
@@ -107,7 +106,6 @@ const LIT = [
     <p class="uk-block__lead">{{ b.lead }}</p>
     <div class="uk-tiles">
       <a v-for="l in b.items" :key="l.id" class="uk-tile" :class="'t-' + l.id" :href="withBase(`/lectures/${l.id}`)">
-        <span v-html="icon(l.id, 'lg')" />
         <span class="uk-tile__n">Лекція {{ l.id }}</span>
         <span class="uk-tile__t">{{ l.t }}</span>
       </a>
@@ -161,13 +159,13 @@ const LIT = [
 .uk-block__lead { font-size: 16px; line-height: 1.5; color: var(--vp-c-text-2); margin: 0 0 1.1rem; max-width: 72ch; }
 .uk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
 .uk-tile {
-  display: flex; flex-direction: column; gap: 6px; min-height: 196px; padding: 20px 20px 18px;
+  display: flex; flex-direction: column; gap: 8px; min-height: 148px; padding: 20px 20px 22px;
   border-radius: 24px; background: var(--uk-card); box-shadow: var(--nd-shadow);
   color: var(--vp-c-text-1); text-decoration: none !important;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .uk-tile:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 18px 44px rgba(20, 20, 60, 0.13); }
-.uk-tile__n { margin-top: auto; padding-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--tct); }
+.uk-tile__n { font-size: 14px; font-weight: 600; color: var(--tct); }
 .uk-tile__t { font-size: 16.5px; line-height: 1.3; font-weight: 640; letter-spacing: -0.01em; }
 
 .uk-sources { margin: 4rem 0 0; padding: 28px 32px 30px; border-radius: 26px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
@@ -183,9 +181,7 @@ const LIT = [
 
 @media (max-width: 640px) {
   .uk-tiles { grid-template-columns: 1fr; gap: 10px; }
-  .uk-tile { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px; border-radius: 20px; }
-  .uk-tile__n { margin: 0; padding: 0; flex: 1; }
-  .uk-tile__t { flex-basis: 100%; }
+  .uk-tile { min-height: 0; gap: 4px; padding: 16px 18px; border-radius: 20px; }
   .uk-block h2 { font-size: 24px; }
   .uk-sources { padding: 20px 16px 22px; border-radius: 22px; }
 }

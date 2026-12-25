@@ -1,0 +1,30 @@
+/* Лекція 04: розкладка віджетів на екрані презентації */
+/* PromptAnatomy: сценарії й кнопка в один рядок, складові зліва, увесь промпт видно справа */
+.dk.t-04 .k-widget .lab:has(.pa__grid) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; }
+.dk.t-04 .k-widget .lab:has(.pa__grid) > .lab__head { order: 2; }
+.dk.t-04 .k-widget .lab .pa__cases { margin: 0; order: 1; }
+.dk.t-04 .k-widget .lab .pa__case { font-size: 14px; }
+.dk.t-04 .k-widget .lab .pa__grid { order: 3; grid-column: 1 / -1; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 16px; }
+.dk.t-04 .k-widget .lab .pa__list { gap: 6px; }
+.dk.t-04 .k-widget .lab .pa__part { border: 0; background: var(--uk-fill); border-radius: 12px; padding: 7px 11px; flex: 1; align-items: center; }
+.dk.t-04 .k-widget .lab .pa__part input { margin-top: 0; }
+.dk.t-04 .k-widget .lab .pa__body b { font-size: 14.5px; }
+.dk.t-04 .k-widget .lab .pa__body :is(em, i) { font-size: 13px; }
+.dk.t-04 .k-widget .lab .pa__part.is-off em { display: none; }
+.dk.t-04 .k-widget .lab .pa__body i { margin: 0; }
+.dk.t-04 .k-widget .lab .pa__cap { display: none; }
+.dk.t-04 .k-widget .lab .pa__code { border: 0; border-radius: 14px; font-size: 13px; line-height: 1.38; padding: 12px 15px; height: 362px; max-height: none; }
+.dk.t-04 .k-widget .lab .pa__risk { font-size: 14px; border-radius: 10px; }
+/* ShotLab: три промпти великим шрифтом, пояснення словами — у тексті лекції */
+.dk.t-04 .k-widget .sl3 .lab__head { float: right; }
+.dk.t-04 .k-widget .sl3 .sl3__legend { margin: 4px 0 14px; }
+.dk.t-04 .k-widget .sl3 :is(.sl3__key, .lab__btn) { font-size: 14px; }
+.dk.t-04 .k-widget .sl3 .sl3__grid { clear: both; gap: 12px; }
+.dk.t-04 .k-widget .sl3 .sl3__col { border: 0; padding: 0; }
+.dk.t-04 .k-widget .sl3 .sl3__name { font-size: 17px; display: inline; margin-right: 10px; }
+.dk.t-04 .k-widget .sl3 .sl3__k { font-size: 14px; display: inline; }
+.dk.t-04 .k-widget .sl3 .sl3__prompt { font-size: 13.5px; line-height: 1.5; margin-top: 8px; border-radius: 14px; padding: 10px; }
+.dk.t-04 .k-widget .sl3 .sl3__what { display: none; }
+/* PositionLab, ContextBudget: без рамок */
+.dk.t-04 .k-widget .lab .pl__prompt { border: 0; border-radius: 14px; }
+.dk.t-04 .k-widget .lab .pl__models { margin-top: 0; }

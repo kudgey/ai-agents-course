@@ -1,9 +1,34 @@
 import { defineConfig } from 'vitepress'
-import { icon, lookKey } from './look'
+import { readdirSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { lookKey } from './look'
 import './formulas'
 
 // Той самий base потрібен і для тегів у <head>: вони не проходять через withBase.
 const base = process.env.BASE ?? '/'
+
+// Лекції, для яких є повноекранна презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
+const slidesDir = fileURLToPath(new URL('../slides', import.meta.url))
+const slides = existsSync(slidesDir) ? readdirSync(slidesDir).filter(f => /^\d\d\.md$/.test(f)).map(f => f.slice(0, 2)) : []
+
+// Екран презентації — завжди 1280 × 720 і лише масштабується. Мобільні правила віджетів дивляться на ширину
+// телефона й перебудовували б його, тож усередині презентації (html.dk-on) вони не діють.
+// :where() не додає ваги селектору, тому на звичайних сторінках нічого не змінюється.
+const deckKeepsLayout = {
+  postcssPlugin: 'deck-keeps-layout',
+  Once(css: any) {
+    const file = css.source?.input.file || ''
+    if (!file.includes('/theme/') || file.includes('node_modules') || file.includes('/deck/')) return
+    css.walkAtRules('media', (at: any) => {
+      if (!/max-width:\s*[1-7]?\d\dpx/.test(at.params)) return
+      at.walkRules((r: any) => {
+        r.selectors = r.selectors.map((s: string) => /^(html|:root)\b/.test(s) ? s
+          : s.startsWith('.dark ') ? s.replace('.dark ', '.dark:where(:not(.dk-on)) ')
+          : `:where(html:not(.dk-on)) ${s}`)
+      })
+    })
+  },
+}
 
 export default defineConfig({
   title: 'Прикладні AI-агенти',
@@ -16,7 +41,7 @@ export default defineConfig({
   srcExclude: ['README.md'],
   // Новий вигляд: клас сторінки nd вмикає theme/design.css, t-NN — кольори лекції (theme/look.css).
   transformPageData(page) {
-    page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+    if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
   },
   markdown: {
     math: true,
@@ -30,6 +55,7 @@ export default defineConfig({
     ['meta', { property: 'og:title', content: 'Прикладні AI-агенти та LLM-орієнтовані системи' }],
   ],
   themeConfig: {
+    slides,
     outline: { level: [2, 3], label: 'На цій сторінці' },
     nav: [
       { text: 'Лекції', link: '/lectures/01' },
@@ -37,55 +63,55 @@ export default defineConfig({
     ],
     sidebar: [
       { text: 'Курс', items: [
-        { text: `${icon('home')}<span class="tx">Огляд і структура</span>`, link: '/' },
-        { text: `${icon('labs')}<span class="tx">Лабораторні роботи</span>`, link: '/labs' }
+        { text: "Огляд і структура", link: '/' },
+        { text: "Лабораторні роботи", link: '/labs' }
       ]},
     {
       text: "Блок A · Модель як компонент системи",
       collapsed: false,
       items: [
-        { text: `${icon('01')}<span class="tx">01 · Велика мовна модель: архітектура Transformer і поведінка в системі</span>`, link: "/lectures/01" },
-        { text: `${icon('02')}<span class="tx">02 · Токени, embeddings і attention: що модель бачить на вході</span>`, link: "/lectures/02" },
-        { text: `${icon('03')}<span class="tx">03 · Як навчають модель: pre-training, вирівнювання та декодування</span>`, link: "/lectures/03" },
-        { text: `${icon('04')}<span class="tx">04 · Промпт-інженерія та керування контекстом</span>`, link: "/lectures/04" },
-        { text: `${icon('05')}<span class="tx">05 · Structured outputs: як зробити відповідь моделі придатною для коду</span>`, link: "/lectures/05" }
+        { text: "01 · Велика мовна модель: архітектура Transformer і поведінка в системі", link: "/lectures/01" },
+        { text: "02 · Токени, embeddings і attention: що модель бачить на вході", link: "/lectures/02" },
+        { text: "03 · Як навчають модель: pre-training, вирівнювання та декодування", link: "/lectures/03" },
+        { text: "04 · Промпт-інженерія та керування контекстом", link: "/lectures/04" },
+        { text: "05 · Structured outputs: як зробити відповідь моделі придатною для коду", link: "/lectures/05" }
       ]
     },
     {
       text: "Блок B · Знання поза вагами: RAG",
       collapsed: false,
       items: [
-        { text: `${icon('06')}<span class="tx">06 · Векторний пошук: як знайти потрібний фрагмент серед мільйона</span>`, link: "/lectures/06" },
-        { text: `${icon('07')}<span class="tx">07 · Архітектура RAG: від документа до відповіді з цитатою</span>`, link: "/lectures/07" },
-        { text: `${icon('08')}<span class="tx">08 · Якість RAG: переписування запиту, реранкування та вимірювання</span>`, link: "/lectures/08" }
+        { text: "06 · Векторний пошук: як знайти потрібний фрагмент серед мільйона", link: "/lectures/06" },
+        { text: "07 · Архітектура RAG: від документа до відповіді з цитатою", link: "/lectures/07" },
+        { text: "08 · Якість RAG: переписування запиту, реранкування та вимірювання", link: "/lectures/08" }
       ]
     },
     {
       text: "Блок C · Де і за скільки виконується",
       collapsed: false,
       items: [
-        { text: `${icon('09')}<span class="tx">09 · Локальні та відкриті моделі: пам'ять, квантизація, сервінг</span>`, link: "/lectures/09" },
-        { text: `${icon('10')}<span class="tx">10 · Production-архітектура LLM-сервісу: потужність, кеші, деградація</span>`, link: "/lectures/10" }
+        { text: "09 · Локальні та відкриті моделі: пам'ять, квантизація, сервінг", link: "/lectures/09" },
+        { text: "10 · Production-архітектура LLM-сервісу: потужність, кеші, деградація", link: "/lectures/10" }
       ]
     },
     {
       text: "Блок D · Агент як керований цикл",
       collapsed: false,
       items: [
-        { text: `${icon('11')}<span class="tx">11 · Агент як керований цикл: стан, бюджети, межа автономії</span>`, link: "/lectures/11" },
-        { text: `${icon('12')}<span class="tx">12 · Tool use і ReAct: як модель просить систему діяти</span>`, link: "/lectures/12" },
-        { text: `${icon('13')}<span class="tx">13 · MCP і A2A: спільний протокол замість власних конекторів</span>`, link: "/lectures/13" },
-        { text: `${icon('14')}<span class="tx">14 · Пам'ять агента і довготривалі процеси</span>`, link: "/lectures/14" },
-        { text: `${icon('15')}<span class="tx">15 · Графові агенти: явний стан, checkpoint і людина в контурі</span>`, link: "/lectures/15" }
+        { text: "11 · Агент як керований цикл: стан, бюджети, межа автономії", link: "/lectures/11" },
+        { text: "12 · Tool use і ReAct: як модель просить систему діяти", link: "/lectures/12" },
+        { text: "13 · MCP і A2A: спільний протокол замість власних конекторів", link: "/lectures/13" },
+        { text: "14 · Пам'ять агента і довготривалі процеси", link: "/lectures/14" },
+        { text: "15 · Графові агенти: явний стан, checkpoint і людина в контурі", link: "/lectures/15" }
       ]
     },
     {
       text: "Блок E · Масштаб, докази, ризик",
       collapsed: false,
       items: [
-        { text: `${icon('16')}<span class="tx">16 · Мультиагентні системи: коли другий агент окупається</span>`, link: "/lectures/16" },
-        { text: `${icon('17')}<span class="tx">17 · Оцінювання та observability agentic-систем</span>`, link: "/lectures/17" },
-        { text: `${icon('18')}<span class="tx">18 · Безпека агентів і доказ готовності системи</span>`, link: "/lectures/18" }
+        { text: "16 · Мультиагентні системи: коли другий агент окупається", link: "/lectures/16" },
+        { text: "17 · Оцінювання та observability agentic-систем", link: "/lectures/17" },
+        { text: "18 · Безпека агентів і доказ готовності системи", link: "/lectures/18" }
       ]
     }
     ],
@@ -113,5 +139,5 @@ export default defineConfig({
       copyright: 'КПІ ім. Ігоря Сікорського · спеціальність F3 · 2026/2027'
     }
   },
-  vite: { server: { fs: { allow: ['..'] } } }
+  vite: { server: { fs: { allow: ['..'] } }, css: { postcss: { plugins: [deckKeepsLayout] } } }
 })

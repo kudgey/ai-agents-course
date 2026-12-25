@@ -1,0 +1,27 @@
+/* Лекція 02: віджети на екрані презентації — підписи не дрібніші за 13 px, слова в матриці цілі */
+/* TokenizerLab: кодування, рядок тексту, токени, лічильники й порівняння на одному екрані */
+.dk.t-02 .k-widget .tl :is(.tl__title, .tl__sub, .tl__cmp-note) { display: none; }
+.dk.t-02 .k-widget .tl .tl__head { margin-bottom: 10px; justify-content: flex-start; gap: 0; }
+.dk.t-02 .k-widget .tl .tl__input { height: 44px; resize: none; padding: 9px 14px; }
+.dk.t-02 .k-widget .tl .tl__presets { margin: 8px 0 10px; }
+.dk.t-02 .k-widget .tl .tl__tok { font-size: 15px; }
+.dk.t-02 .k-widget .tl .tl__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 10px; }
+.dk.t-02 .k-widget .tl .tl__cmp { margin-top: 10px; padding-top: 8px; }
+/* CosineLab: таблиця без вкладеної картки, більші підписи кута й обчислень */
+.dk.t-02 .k-widget .lab .cl__matrix { margin-bottom: 8px; box-shadow: none; border-radius: 0; background: none; }
+.dk.t-02 .k-widget .lab .cl__matrix :is(th, td) { padding: 5px 8px; }
+.dk.t-02 .k-widget .lab .cl__cell { font-size: 15px; }
+.dk.t-02 .k-widget .lab .cl__pick { font-size: 12px; width: 22px; height: 22px; }
+.dk.t-02 .k-widget .lab .cl__viz text { font-size: 13px; }
+.dk.t-02 .k-widget .lab .cl__calc :is(.cl__eq, .lab__label, .lab__num) { font-size: 14px; }
+/* AttentionLab: слова в шапці матриці цілі, праворуч усі чотири кроки */
+.dk.t-02 .k-widget .lab .at__grid { gap: 22px; }
+.dk.t-02 .k-widget .lab .at__heat { box-shadow: none; border-radius: 0; background: none; }
+.dk.t-02 .k-widget .lab .at__heat th { font-size: 13px; padding: 5px 1px; overflow: visible; }
+.dk.t-02 .k-widget .lab .at__heat thead th { text-align: center; }
+.dk.t-02 .k-widget .lab .at__heat td { font-size: 15px; padding: 11px 2px; text-align: center; }
+.dk.t-02 .k-widget .lab .at__steps { gap: 7px; }
+.dk.t-02 .k-widget .lab :is(.at__cap, .at__lbl, .at__lbl em, .at__tok, .at__vals code) { font-size: 13px; }
+.dk.t-02 .k-widget .lab .at__outcell { padding: 3px 2px; }
+.dk.t-02 .k-widget .lab .at__outcell span { font-size: 13px; }
+.dk.t-02 .k-widget .lab .lab__pill sub { font-size: 12.5px; }

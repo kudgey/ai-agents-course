@@ -1,0 +1,25 @@
+/* Лекція 13: віджети на широкому екрані */
+/* M×N: повзунки й кнопки вгорі, під ними велика схема, поруч два головні числа */
+.dk.t-13 .k-widget .lab:has(.mn__plot) { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px 20px; align-items: center; }
+.dk.t-13 .k-widget .lab:has(.mn__plot) > .lab__head, .dk.t-13 .k-widget .lab:has(.mn__plot) .lab__stat:nth-child(n+3) { display: none; }
+.dk.t-13 .k-widget .lab:has(.mn__plot) > :is(.lab__controls, .lab__pills) { grid-column: 1 / -1; margin: 0; }
+.dk.t-13 .k-widget .mn__plot { overflow: visible; padding: 6px 34px; }
+.dk.t-13 .k-widget .mn__plot text { font-size: 9.4px; }
+.dk.t-13 .k-widget .lab:has(.mn__plot) .lab__stats { grid-column: 2; display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; align-self: stretch; }
+.dk.t-13 .k-widget .lab:has(.mn__plot) .lab__stat { display: grid; align-content: center; } .dk.t-13 .k-widget .lab:has(.mn__plot) .lab__stat b { font-size: 34px; line-height: 1.1; } .dk.t-13 .k-widget .lab:has(.mn__plot) .lab__stat span { font-size: 14px; }
+.dk.t-13 .k-widget .mn__verdict { grid-column: 1 / -1; margin: 0; padding: 7px; font-size: 16px; text-align: center; }
+
+/* покрокова схема: ліворуч уся взаємодія, праворуч крок і повідомлення */
+.dk.t-13 .k-widget .lab.pf { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px 24px; height: 560px; padding: 14px 20px; }
+.dk.t-13 .k-widget .pf > .lab__head, .dk.t-13 .k-widget .dk-body.vp-doc .pf .pf__list { display: none; }
+.dk.t-13 .k-widget .pf__wrap { grid-row: 1 / span 3; margin: 0; align-self: center; }
+.dk.t-13 .k-widget .pf__svg { width: 672px; height: auto; max-height: 532px; }
+.dk.t-13 .k-widget .pf__lab { font-size: 15.5px; } .dk.t-13 .k-widget .pf__name { font-size: 16px; } .dk.t-13 .k-widget .pf__lsub, .dk.t-13 .k-widget .pf__numt { font-size: 13px; }
+.dk.t-13 .k-widget .pf__bar { grid-column: 2; margin: 0; flex-wrap: nowrap; } .dk.t-13 .k-widget .pf__dots { display: none; }
+.dk.t-13 .k-widget .pf__legend { grid-column: 2; grid-row: 3; margin: 0; font-size: 14px; }
+.dk.t-13 .k-widget .pf__cap { grid-column: 2; border: 0; background: var(--uk-fill); border-radius: 18px; padding: 14px 18px; font-size: 18px; line-height: 1.4; min-height: 0; overflow: auto; }
+.dk.t-13 .k-widget .pf__cap::before { display: none; }
+.dk.t-13 .k-widget .pf__pay pre { border: 0; padding: 0; background: none; font-size: 13.4px; max-height: none; }
+.dk.t-13 .k-widget .pf__plab { font-size: 14.5px; }
+.dk.t-13 .k-widget .pf__bar .lab__btn, .dk.t-13 .k-widget .pf__count { font-size: 15px; }
+.dk.t-13 .k-widget .pf:has(.pf__opaque) .pf__lab { font-size: 17.5px; } .dk.t-13 .k-widget .pf:has(.pf__opaque) .pf__name { font-size: 16.5px; } .dk.t-13 .k-widget .pf:has(.pf__opaque) :is(.pf__lsub, .pf__numt) { font-size: 14px; }

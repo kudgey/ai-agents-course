@@ -1,0 +1,17 @@
+/* лекція 03: графік ліворуч, числа стовпчиком праворуч, повзунки на всю ширину */
+.dk.t-03 .k-widget .lab:has(> svg) { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 8px 16px; align-items: center; }
+.dk.t-03 .k-widget .lab:has(> svg) .lab__head { display: none; }
+.dk.t-03 .k-widget .lab > svg { grid-column: 1; margin: 0; }
+.dk.t-03 .k-widget .lab > svg text { font-size: 12px; }
+.dk.t-03 .k-widget .lab:has(> svg) .lab__stats { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; }
+.dk.t-03 .k-widget .lab:has(> svg) .lab__stat { padding: 8px 12px; } .dk.t-03 .k-widget .lab:has(> svg) .lab__stat b { font-size: 19px; } .dk.t-03 .k-widget .lab:has(> svg) .lab__stat span { font-size: 14px; }
+.dk.t-03 .k-widget .lab:has(> svg) > .lab__ctl { grid-column: 1 / -1; margin: 0; grid-template-columns: 17.5rem minmax(0, 1fr) auto; }
+.dk.t-03 .k-widget .lab:has(> svg) .lab__ctl, .dk.t-03 .k-widget .lab:has(> svg) .lab__ctl :is(span, b, code) { font-size: 15px; }
+/* закон масштабування: повзунки над графіком; підпис межі зсунуто ліворуч, бо праворуч його перетинає крива */
+.dk.t-03 .k-widget .lab:has(.sc__plot) .lab__controls { grid-column: 1 / -1; margin: 0; } .dk.t-03 .k-widget .lab:has(.sc__plot) .lab__stats { grid-row: 2; }
+.dk.t-03 .k-widget .lab .sc__plot text:nth-of-type(3) { transform: translateX(-215px); }
+.dk.t-03 .k-widget .lab .sc__verdict { grid-column: 1 / -1; margin: 0; font-size: 15px; }
+/* семплювання: назву замінює заголовок екрана, «Скинути» стоїть у рядку з готовими налаштуваннями */
+.dk.t-03 .k-widget .sl { position: relative; } .dk.t-03 .k-widget .sl :is(.sl__title, .sl__sub), .dk.t-03 .k-widget .dk-body.vp-doc .sl .sl__fine { display: none; }
+.dk.t-03 .k-widget .sl .sl__head { position: absolute; right: 22px; top: 18px; margin: 0; } .dk.t-03 .k-widget .sl .sl__presets { margin-top: 0; }
+.dk.t-03 .k-widget .sl :is(.sl__preset, .sl__reset, .sl__roll, .sl__chip, .sl__ctl, .sl__ctl b, .sl__tok, .sl__val) { font-size: 15px; }

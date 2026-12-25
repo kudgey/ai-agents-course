@@ -1,0 +1,6 @@
+/* Лекція 01: дев'ять компонентів — сіткою 3 × 3; у віджеті семплювання заголовок уже є на екрані */
+.dk.t-01 .k-widget .lab .sm__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dk.t-01 .k-widget .lab .sm__name { font-size: 17px; } .dk.t-01 .k-widget .lab .sm__duty { font-size: 14.5px; } .dk.t-01 .k-widget .lab .sm__lect i { font-size: 12.5px; }
+.dk.t-01 .k-widget .sl__title, .dk.t-01 .k-widget .sl__sub { display: none; }
+.dk.t-01 .k-widget .sl { position: relative; } .dk.t-01 .k-widget .sl .sl__head { position: absolute; right: 22px; top: 18px; margin: 0; }
+.dk.t-01 .k-widget .sl .sl__presets { margin-top: 0; }

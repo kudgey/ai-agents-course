@@ -1,0 +1,6 @@
+/* лекція 09: квантизація — схема ліворуч, числа стовпчиком праворуч; обидва перемикачі в одному рядку */
+.dk.t-09 .k-widget .lab:has(.ql__svg) { display: grid; grid-template-columns: auto auto minmax(0, 1fr) 186px; gap: 10px 14px; align-items: center; }
+.dk.t-09 .k-widget .lab:has(.ql__svg) .lab__head { display: none; } .dk.t-09 .k-widget .lab:has(.ql__svg) .lab__pills { margin: 0; }
+.dk.t-09 .k-widget .lab .ql__svg { grid-column: 1 / 4; margin: 0; }
+.dk.t-09 .k-widget .lab:has(.ql__svg) .lab__stats { grid-column: 4; display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; }
+.dk.t-09 .k-widget .lab .ql__calc { grid-column: 1 / -1; margin: 0; font-size: 14px; } .dk.t-09 .k-widget .dk-body.vp-doc .lab .ql__sample, .dk.t-09 .k-widget .lab .ql__sample { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.35; }

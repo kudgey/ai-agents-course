@@ -1,0 +1,16 @@
+/* Лекція 10: розкладка віджетів на екрані презентації */
+/* LoadLab (розділи 2 і 3): графік ліворуч, показники стовпчиком праворуч */
+.dk.t-10 .k-widget .lab:has(.ll__chart) { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 8px 22px; align-items: center; }
+.dk.t-10 .k-widget .lab:has(.ll__chart) > .lab__head { display: none; }
+.dk.t-10 .k-widget .lab:has(.ll__chart) > :is(.lab__ctl, .lab__pills) { grid-column: 1 / -1; margin: 0; }
+.dk.t-10 .k-widget .lab:has(.ll__chart) > .lab__stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; }
+.dk.t-10 .k-widget .lab:has(.ll__chart) .lab__stat { padding: 8px 12px; }
+.dk.t-10 .k-widget .lab .ll__chart { margin: 0; }
+.dk.t-10 .k-widget .lab .ll__chart :is(.ll__slot, .ll__tick) { font-size: 13px; }
+.dk.t-10 .k-widget .lab .ll__chart .ll__over { font-size: 14px; }
+.dk.t-10 .k-widget .lab :is(.lab__ctl, .lab__pill, .lab__stat span) { font-size: 14px; }
+.dk.t-10 .k-widget .lab :is(.lt__track, .ll__bar) { font-size: 14px; height: 40px; border-radius: 12px; }
+.dk.t-10 .k-widget .lab:has(.ll__chart) { grid-template-columns: minmax(0, 1fr) 215px; }
+.dk.t-10 .k-widget .lab:has(.ll__chart) .lab__stat { padding: 5px 10px; }
+.dk.t-10 .k-widget .lab .lab__stat span { text-wrap: balance; }
+.dk.t-10 .k-widget .lab .ll__chart { overflow: visible; }

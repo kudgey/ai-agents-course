@@ -1,0 +1,23 @@
+/* Лекція 11: AgentLoopLab на екрані 1280 × 720 — керування у два рядки, кроки агента у два стовпці, текст не дрібніший за 14 px. */
+.dk.t-11 .k-widget .lab:has(.al__list) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 26px; align-items: center; }
+.dk.t-11 .k-widget .lab:has(.al__list) > .lab__head { display: none; }
+.dk.t-11 .k-widget .lab:has(.al__list) > :is(.lab__pills, .lab__ctl, .lab__stats, .al__q) { margin: 0; }
+.dk.t-11 .k-widget .lab:has(.al__list) > .lab__ctl { order: 1; justify-self: stretch; font-size: 15px; }
+.dk.t-11 .k-widget .lab:has(.al__list) > .lab__ctl * { font-size: 15px; }
+.dk.t-11 .k-widget .lab:has(.al__list) > .al__q { order: 3; }
+.dk.t-11 .k-widget .lab:has(.al__list) > .lab__pills ~ .lab__pills { order: 2; }
+.dk.t-11 .k-widget .lab:has(.al__list) > .al__list { order: 4; grid-column: 1 / -1; }
+.dk.t-11 .k-widget .lab:has(.al__list) > .lab__stats { order: 5; grid-column: 1 / -1; }
+.dk.t-11 .k-widget .lab:has(.al__list) .lab__pill { font-size: 15px; }
+.dk.t-11 .k-widget .dk-body.vp-doc .lab .al__q { font-size: 16px; line-height: 1.35; }
+.dk.t-11 .k-widget .dk-body.vp-doc .lab .al__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 2px 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.38; }
+.dk.t-11 .k-widget .dk-body.vp-doc .lab .al__list li { margin: 0; padding: 10px 14px; border-radius: 14px; }
+.dk.t-11 .k-widget .dk-body.vp-doc .lab .al__list li.is-final { grid-column: 1 / -1; }
+.dk.t-11 .k-widget .lab .al__ctx { font-size: 14px; }
+.dk.t-11 .k-widget .lab .al__ctx i { display: none; }
+.dk.t-11 .k-widget .lab .al__obs { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.dk.t-11 .k-widget .lab .is-final .al__obs { -webkit-line-clamp: unset; }
+.dk.t-11 .k-widget .lab:has(.al__list) .lab__stat { padding: 8px 12px; }
+.dk.t-11 .k-widget .lab:has(.al__list) .lab__stat span { font-size: 14px; }
+.dk.t-11 .k-widget .lab .al__list { counter-reset: step; }
+.dk.t-11 .k-widget .lab .al__list li:not(.is-final) .al__tool::before { counter-increment: step; content: counter(step) '. '; }
