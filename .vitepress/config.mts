@@ -3,6 +3,7 @@ import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { ogHead, ogText } from './og'
 import { related } from './theme/related'
 import './formulas'
 
@@ -42,7 +43,9 @@ export default defineConfig({
   cleanUrls: true,
   srcExclude: ['README.md'],
   // Новий вигляд: клас сторінки nd вмикає theme/design.css, t-NN — кольори лекції (theme/look.css).
+  transformHead: ({ pageData }) => ogHead(pageData),
   transformPageData(page) {
+    page.description = ogText(page)
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
     // Картки внизу ведуть лише між лекціями: перед першою лекцією й перед лабораторними «попередньої лекції» немає.
     if (page.relativePath === 'lectures/01.md') page.frontmatter.prev = false
@@ -75,7 +78,6 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: base + 'apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#f5f5f7' }],
-    ['meta', { property: 'og:title', content: 'Прикладні AI-агенти та LLM-орієнтовані системи' }],
   ],
   themeConfig: {
     slides,
