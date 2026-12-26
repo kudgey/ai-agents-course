@@ -3,6 +3,7 @@ import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { selfcheck } from './selfcheck'
 import { ogHead, ogText } from './og'
 import { related } from './theme/related'
 import './formulas'
@@ -58,6 +59,7 @@ export default defineConfig({
     image: { lazyLoading: true },
     // Рядок «Спочатку прочитайте / Продовження теми» — під заголовком лекції.
     config(md) {
+      selfcheck(md)
       md.core.ruler.push('related', (state: any) => {
         const n = /^lectures\/(\d\d)\.md$/.exec(state.env?.relativePath || '')?.[1]
         if (!n || !related[n]) return
